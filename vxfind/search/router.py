@@ -49,7 +49,8 @@ _EXACT = r"(exactly|precisely)"
 _HEDGE = r"(around|about|roughly|approximately|approx\.?|circa|~|some|maybe|ideally|preferably|if possible|something like|on the order of)"
 _PREFER_CLAUSE = re.compile(r"\b(prefer(?:ably|red|s)?|ideally|if possible|would be nice|nice to have|bonus|optional(?:ly)?|"
                             r"the more[^.,;]*the better|as many[^.,;]*as possible)\b", re.I)
-_MUST_CLAUSE = re.compile(r"\b(must|has to|have to|required?|requires|needs? to|only|mandatory|nothing (?:else|less)|strictly)\b", re.I)
+# "needs" with the data as its subject ("it needs a wrist camera") states a necessity; "I need" opens most requests and states none.
+_MUST_CLAUSE = re.compile(r"\b(must|has to|have to|required?|requires|needs? to|(?<!\bi )(?<!\bwe )needs|only|mandatory|nothing (?:else|less)|strictly)\b", re.I)
 _UNIT_EP = r"(episodes?|demos?|demonstrations?|trajectories|rollouts?)"
 _UNIT_FPS = r"(fps|hz|frames per second|frames/s)"
 _UNIT_CAM = r"(cameras?|camera views?|views|cams?)"

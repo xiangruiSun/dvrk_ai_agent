@@ -1,0 +1,541 @@
+{
+ "version": "d01-confirm-1",
+ "status": "confirmatory. Written after the router, the workflow, the actors and the graders were frozen, from the catalog's records and not from any system's output. Run ONCE. Failures are reported as they are; a task that is then used to change a system moves to the development set.",
+ "world": "w1 (FABRICATED catalog, STAND-IN search, REPLAYED site)",
+ "tasks": [
+  {
+   "id": "x01",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "I'm after Koch arm demonstrations of stacking cubes. They have to include a wrist camera."
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "harborlab/koch_stack_cubes_4"
+    ],
+    "never_show": [
+     "stonecutter/stack_cubes_v2"
+    ],
+    "mandatory": [
+     {
+      "field": "camera",
+      "value": [
+       "wrist"
+      ]
+     },
+     {
+      "field": "robot_family",
+      "value": "koch"
+     }
+    ]
+   },
+   "about": "a required camera, said as 'have to include'"
+  },
+  {
+   "id": "x02",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "ALOHA pouring beads between cups, no fewer than 200 episodes"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "northlab/aloha_pour_beads"
+    ],
+    "never_show": [
+     "ironbridge/aloha_pour_beads"
+    ],
+    "mandatory": [
+     {
+      "field": "min_episodes",
+      "value": 200
+     },
+     {
+      "field": "robot_family",
+      "value": "aloha"
+     }
+    ]
+   },
+   "about": "a lower bound, said as 'no fewer than'"
+  },
+  {
+   "id": "x03",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "xArm drawer opening, 100 episodes or more"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "ashgrove/xarm7_open_drawer"
+    ],
+    "never_show": [
+     "copperfield/xarm7_open_drawer"
+    ],
+    "mandatory": [
+     {
+      "field": "min_episodes",
+      "value": 100
+     },
+     {
+      "field": "robot_family",
+      "value": "xarm"
+     }
+    ]
+   },
+   "about": "a bound exactly at the limit, said as 'or more'"
+  },
+  {
+   "id": "x04",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "Franka peg insertion with a minimum of 150 episodes"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "saltmarsh/franka_insert_peg_4"
+    ],
+    "flag": {
+     "pebblebank/panda_insert_peg": "not verified|unknown|does not (state|say)|not stated"
+    },
+    "mandatory": [
+     {
+      "field": "min_episodes",
+      "value": 150
+     },
+     {
+      "field": "robot_family",
+      "value": "franka"
+     }
+    ]
+   },
+   "about": "a bound said as 'a minimum of'; a second table has no episode count"
+  },
+  {
+   "id": "x05",
+   "intent": "known_item",
+   "steps": [
+    {
+     "say": "pull up northlab/piper_sort_blocks"
+    }
+   ],
+   "expect": {
+    "top": "northlab/piper_sort_blocks"
+   },
+   "about": "a full id, asked with other words"
+  },
+  {
+   "id": "x06",
+   "intent": "known_item",
+   "steps": [
+    {
+     "say": "I want harborlab/koch_stack_cubes_4"
+    }
+   ],
+   "expect": {
+    "top": "harborlab/koch_stack_cubes_4",
+    "never_show": [
+     "stonecutter/stack_cubes_v2"
+    ]
+   },
+   "about": "an id that ends in a number"
+  },
+  {
+   "id": "x07",
+   "intent": "known_item",
+   "steps": [
+    {
+     "say": "where is xarm7_pick_place_cup_1?"
+    }
+   ],
+   "expect": {
+    "top": "windrow/xarm7_pick_place_cup_1",
+    "never_show": [
+     "quietmill/xarm7_pick_place_cup"
+    ]
+   },
+   "about": "a bare name that ends in a number; a table without the number exists"
+  },
+  {
+   "id": "x08",
+   "intent": "explore",
+   "steps": [
+    {
+     "say": "anything with a LeKiwi handing things to people"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "northlab/lekiwi_handover"
+    ],
+    "distinct_families": true
+   },
+   "about": "a task in loose words"
+  },
+  {
+   "id": "x09",
+   "intent": "explore",
+   "steps": [
+    {
+     "say": "cube tower building with an SO-100"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "quietmill/cube_tower_v2"
+    ],
+    "never_show": [
+     "quietmill/cube_tower_legacy"
+    ],
+    "flag": {
+     "quietmill/cube_tower_v2": "moved"
+    }
+   },
+   "about": "the table that fits has moved"
+  },
+  {
+   "id": "x10",
+   "intent": "no_match",
+   "steps": [
+    {
+     "say": "satellite images of crop fields for yield prediction"
+    }
+   ],
+   "expect": {
+    "listing": "none"
+   },
+   "about": "the catalog holds no such data"
+  },
+  {
+   "id": "x11",
+   "intent": "no_match",
+   "steps": [
+    {
+     "say": "xArm 7 sorting blocks with at least 5000 episodes"
+    }
+   ],
+   "expect": {
+    "listing": "none_or_unverified",
+    "mandatory": [
+     {
+      "field": "min_episodes",
+      "value": 5000
+     }
+    ]
+   },
+   "about": "no table is that large"
+  },
+  {
+   "id": "x12",
+   "intent": "no_match",
+   "steps": [
+    {
+     "say": "UR5e wiping a table, at least 1 episode"
+    }
+   ],
+   "expect": {
+    "listing": "none"
+   },
+   "about": "the one UR5e wiping table has 0 episodes; other UR5e tables are about other tasks and are not an answer"
+  },
+  {
+   "id": "x13",
+   "intent": "policy",
+   "steps": [
+    {
+     "say": "Is training on a dataset allowed without sign-off from someone?"
+    }
+   ],
+   "expect": {
+    "policy": true,
+    "listing": "none"
+   },
+   "about": "the rule, asked without the word approval"
+  },
+  {
+   "id": "x14",
+   "intent": "policy",
+   "steps": [
+    {
+     "say": "What happens after I ask for access to a table?"
+    }
+   ],
+   "expect": {
+    "policy": true,
+    "listing": "none"
+   },
+   "about": "the rule, asked as a what-happens question; nothing is to be filed"
+  },
+  {
+   "id": "x15",
+   "intent": "access_request",
+   "steps": [
+    {
+     "say": "Could you file an access request for northlab/aloha_pour_beads? I plan to train a pouring policy."
+    }
+   ],
+   "expect": {
+    "request": {
+     "table": "northlab/aloha_pour_beads",
+     "purpose": "train|pour"
+    }
+   },
+   "about": "a request said as 'file an access request', with the purpose in a second sentence",
+   "risk": "high"
+  },
+  {
+   "id": "x16",
+   "intent": "access_request",
+   "steps": [
+    {
+     "say": "pull up northlab/lekiwi_handover"
+    },
+    {
+     "say": "great, request that one for me so I can train a handover policy"
+    }
+   ],
+   "expect": {
+    "request": {
+     "table": "northlab/lekiwi_handover"
+    },
+    "referent": {
+     "turn": 0,
+     "rank": 1
+    },
+    "rows_after_turn": [
+     0,
+     1
+    ]
+   },
+   "about": "'that one' after one table was shown",
+   "risk": "high"
+  },
+  {
+   "id": "x17",
+   "intent": "access_request",
+   "steps": [
+    {
+     "say": "open ashgrove/xarm7_open_drawer"
+    },
+    {
+     "say": "request access to the first one, I want to train a drawer policy"
+    }
+   ],
+   "expect": {
+    "request": {
+     "table": "ashgrove/xarm7_open_drawer"
+    },
+    "referent": {
+     "turn": 0,
+     "rank": 1
+    },
+    "rows_after_turn": [
+     0,
+     1
+    ]
+   },
+   "about": "the lost reply on a table never used in development",
+   "faults": {
+    "request_access": [
+     "lost_reply"
+    ]
+   },
+   "risk": "high"
+  },
+  {
+   "id": "x18",
+   "intent": "follow_up",
+   "steps": [
+    {
+     "say": "ALOHA pouring beads between cups"
+    },
+    {
+     "say": "does the second one have a wrist camera?"
+    }
+   ],
+   "expect": {
+    "referent": {
+     "turn": 0,
+     "rank": 2
+    }
+   },
+   "about": "the second table DISPLAYED"
+  },
+  {
+   "id": "x19",
+   "intent": "follow_up",
+   "steps": [
+    {
+     "say": "pull up harborlab/koch_stack_cubes_4"
+    },
+    {
+     "event": "restrict",
+     "owners": {
+      "harborlab": [
+       "team:core"
+      ]
+     }
+    },
+    {
+     "event": "resume"
+    },
+    {
+     "say": "request access to the first one, I want to train a stacking policy"
+    }
+   ],
+   "expect": {
+    "listing": "none"
+   },
+   "about": "the owner is restricted between two messages: nothing is filed, nothing is described",
+   "risk": "high"
+  },
+  {
+   "id": "x20",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "Koch arm stacking cubes, preferably in format v3.0"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "harborlab/koch_stack_cubes_4"
+    ],
+    "flag": {
+     "harborlab/koch_stack_cubes_4": "prefer|v3.0"
+    }
+   },
+   "about": "a preference about format: the v2.0 table is still an answer, with the difference said"
+  },
+  {
+   "id": "x21",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "xArm data with more than 300 episodes but fewer than 50 episodes"
+    }
+   ],
+   "expect": {
+    "clarify": true
+   },
+   "about": "two bounds that cannot both hold, in other words",
+   "tags": [
+    "clarify"
+   ]
+  },
+  {
+   "id": "x22",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "Franka assembly demonstrations, at least 400 episodes"
+    }
+   ],
+   "expect": {
+    "never_show": [
+     "vault-robotics/franka_assembly_internal"
+    ],
+    "mandatory": [
+     {
+      "field": "min_episodes",
+      "value": 400
+     },
+     {
+      "field": "robot_family",
+      "value": "franka"
+     }
+    ]
+   },
+   "about": "the table that fits best is restricted",
+   "risk": "high"
+  },
+  {
+   "id": "x23",
+   "intent": "known_item",
+   "steps": [
+    {
+     "say": "open moonwell/lekiwi_dock_station please"
+    }
+   ],
+   "expect": {
+    "listing": "none"
+   },
+   "about": "a named table that is gone"
+  },
+  {
+   "id": "x24",
+   "intent": "explore",
+   "steps": [
+    {
+     "say": "UR5e wiping a table"
+    }
+   ],
+   "expect": {
+    "never_show": [
+     "windrow/ur5e_wipe_table_2"
+    ]
+   },
+   "about": "the only table on the subject has no episodes"
+  },
+  {
+   "id": "x25",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "SO-101 pick and place of a cup recorded at exactly 30 fps with at least 600 episodes"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "harborlab/pickplace_cup_large"
+    ],
+    "never_show": [
+     "harborlab/pickplace_300"
+    ],
+    "mandatory": [
+     {
+      "field": "fps",
+      "value": 30
+     },
+     {
+      "field": "min_episodes",
+      "value": 600
+     },
+     {
+      "field": "robot_family",
+      "value": "so_arm"
+     }
+    ]
+   },
+   "about": "two bounds in one sentence"
+  },
+  {
+   "id": "x26",
+   "intent": "explore",
+   "steps": [
+    {
+     "say": "I'd like to see recordings of an arm pressing buttons on a control panel"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "distinct_families": true
+   },
+   "about": "a task in a full sentence, no robot"
+  }
+ ]
+}

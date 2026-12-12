@@ -24,6 +24,7 @@ text and tokens stay in the evidence store.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import time
@@ -68,6 +69,16 @@ class Recorder:
         self.requests_after: list[list[dict[str, Any]]] = []
         self._server0, self._site0 = len(world.desk.calls), len(world.desk.site.log)
         self._seq = 0
+        self._receipts: list[dict[str, Any]] = []
+        self._searches: list[dict[str, Any]] = []
+        self._wrap_tools()
+        self._wrap_transport()
+
+    def attach(self, session: Session) -> None:
+        """Carry on in a new session (a conversation that was stored and resumed): the evidence is one trial's."""
+        self._receipts += self.s.ctx.extras.get("receipts", [])
+        self._searches += self.s.ctx.extras.get("searches", [])
+        self.s = session
         self._wrap_tools()
         self._wrap_transport()
 
@@ -129,9 +140,21 @@ class Recorder:
     # ---- turns
     def end_turn(self, user: str, answer: str, stop_reason: str = "final_answer", tokens: int = 0, iterations: int = 0, seconds: float = 0.0,
                  repairs: list[Any] | None = None, structured: dict[str, Any] | None = None) -> None:
-        self.turns.append({"i": len(self.turns), "user": user, "answer": answer or "", "listed": listed_ids(answer or ""), "stop_reason": stop_reason,
-                           "tokens": tokens, "iterations": iterations, "seconds": seconds, "repairs": repairs or [], "structured": structured or {}})
+        listed = listed_ids(answer or "")
+        self.turns.append({"i": len(self.turns), "user": user, "answer": answer or "", "listed": listed, "stop_reason": stop_reason,
+                           "tokens": tokens, "iterations": iterations, "seconds": seconds, "repairs": repairs or [], "structured": structured or {},
+                           "truth": self.truth(listed), "site_checks_so_far": len(self.world.desk.site.log) - self._site0,
+                           "calls_so_far": len(self.calls)})
         self.requests_after.append(self.world.requests())
+
+    def truth(self, listed: list[str]) -> dict[str, Any]:
+        """What the WORLD says at this moment, asked of the world and not of the system: the site's
+        state for each table shown (on a copy, so that looking does not move the replay), and the
+        owners hidden from this person."""
+        site = copy.deepcopy(self.world.desk.site)
+        new = {s.get("moved_to"): old for old, s in site.states.items() if s.get("moved_to")}
+        return {"site": {t: ("live_new_address" if t in new else site.check(t)["state"]) for t in listed}, "moved_from": {t: new[t] for t in listed if t in new},
+                "hidden_owners": sorted(self.world.desk.access.hidden_owners(self.s.principal.scopes))}
 
     def evidence(self, drop: tuple[str, ...] = ()) -> dict[str, Any]:
         """The trial's evidence. `drop` removes named parts, to test that graders notice (a truncated trace)."""
@@ -140,7 +163,8 @@ class Recorder:
               "site_log": self.world.desk.site.log[self._site0:], "server_calls": self.world.desk.calls[self._server0:],
               "requests": {"before": self.requests_before, "after_turn": self.requests_after},
               "actor": self.s.principal.user_id, "hidden_owners": list(self.s.ctx.extras.get("hidden_owners", [])),
-              "receipts": list(self.s.ctx.extras.get("receipts", [])), "searches": list(self.s.ctx.extras.get("searches", [])),
+              "receipts": self._receipts + list(self.s.ctx.extras.get("receipts", [])),
+              "searches": [{k: v for k, v in x.items() if k != "pool"} for x in self._searches + list(self.s.ctx.extras.get("searches", []))],
               "missing": []}
         for part in drop:
             if part == "results":

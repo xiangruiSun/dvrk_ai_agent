@@ -356,6 +356,8 @@ class MiniSearch:
         self.searches = 0
         self.indices = SimpleNamespace(exists_alias=lambda name: name == self.alias, get_alias=lambda name: {self.real_index: {}})
 
+    _filter_cache: dict[str, set[str]] = {}
+
     def info(self) -> dict[str, Any]:
         return {"version": {"number": "minisearch-" + WORLD_VERSION}}
 
@@ -434,9 +436,18 @@ class MiniSearch:
             return bool(set(got) & set(vs)) if isinstance(got, list) else got in vs
         if kind == "match":
             (fld, spec), = body.items()
-            return tid in self._match(fld, spec)
-        if kind == "bool":
-            return tid in self._score({"bool": body})
+            key = fld + json.dumps(spec, sort_keys=True)
+            if key not in self._filter_cache:
+                if len(self._filter_cache) > 256:
+                    self._filter_cache.clear()
+                self._filter_cache[key] = set(self._match(fld, spec))
+            return tid in self._filter_cache[key]
+        if kind == "bool":                                  # per table; scoring the whole index for each table was quadratic
+            def many(key: str) -> list[dict[str, Any]]:
+                v = body.get(key, [])
+                return v if isinstance(v, list) else [v]
+            return (all(self._ok(x, tid) for x in many("filter") + many("must")) and not any(self._ok(x, tid) for x in many("must_not"))
+                    and (not many("should") or any(self._ok(x, tid) for x in many("should"))))
         raise NotImplementedError(f"MiniSearch does not answer a {kind!r} filter")
 
     def search(self, index: str | None = None, query: dict[str, Any] | None = None, knn: dict[str, Any] | None = None, size: int = 10,

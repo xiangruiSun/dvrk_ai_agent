@@ -64,9 +64,12 @@ class SearchArgs(BaseModel):
 
 
 def slim(v: Any) -> Any:
-    """Drop empty fields from a tool result so the model reads less."""
+    """Drop empty fields from a tool result so the model reads less. A zero is not empty.
+    FOUND BY THE TASK GRADERS (design 01): `0 in (None, "", [], False)` is true in Python, so a
+    table with 0 episodes reached the model without an episode count, exactly like a table whose
+    count is unknown, and was shown as "not verified" instead of being left out."""
     if isinstance(v, dict):
-        return {k: slim(x) for k, x in v.items() if x not in (None, "", [], False) or k in ("usable", "changed_since_indexed")}
+        return {k: slim(x) for k, x in v.items() if not (x is None or x is False or (isinstance(x, (str, list)) and not x)) or k in ("usable", "changed_since_indexed")}
     if isinstance(v, list):
         return [slim(x) for x in v]
     return v
@@ -281,10 +284,12 @@ def receipt_problems(answer: str, receipts: list[dict[str, Any]]) -> list[str]:
     return out
 
 
-def ask(session: Session, need: str, llm: Any, max_iterations: int = 8, state: AgentState | None = None) -> AgentState:
-    """Run the agent for one message. Pass the previous state to continue a conversation."""
+def ask(session: Session, need: str, llm: Any, max_iterations: int = 8, state: AgentState | None = None, answer_check: bool = True) -> AgentState:
+    """Run the agent for one message. Pass the previous state to continue a conversation.
+    `answer_check=False` removes the check at the end; it exists so that the evaluation can
+    measure what that check is worth, and is never used in serving."""
     cfg = AgentConfig(name="finder", system_prompt=SYSTEM, tool_names=TOOLS, max_iterations=max_iterations, token_budget=60000,
-                      context_tokens=9000, answer_check=answer_problems, max_answer_repairs=2, wall_clock_s=300.0)
+                      context_tokens=9000, answer_check=answer_problems if answer_check else None, max_answer_repairs=2, wall_clock_s=300.0)
     if state is not None:
         state.messages.append({"role": "user", "content": need})
         state.iterations, state.answer_repairs, state.repeat_streak = 0, 0, 0

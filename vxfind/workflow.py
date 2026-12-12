@@ -127,10 +127,10 @@ def eligibility(mandatory: list[dict[str, Any]], rec: dict[str, Any] | None) -> 
 
 def _says(c: dict[str, Any], state: str) -> str:
     """One preference that a table does not meet, in words."""
-    v = c["value"]
-    what = {"min_episodes": f"at least {v} episodes", "max_episodes": f"at most {v} episodes", "fps": f"{v} fps", "min_cameras": f"{v} or more cameras",
-            "format": f"format {v}", "camera": f"a {' and '.join([v] if isinstance(v, str) else list(v))} camera", "bimanual": "two arms" if v else "one arm",
-            "robot_family": f"robot {v}"}.get(c["field"], f"{c['field']} {v}")
+    v, f = c["value"], c["field"]
+    what = (f"at least {v} episodes" if f == "min_episodes" else f"at most {v} episodes" if f == "max_episodes" else f"{v:g} fps" if f == "fps"
+            else f"{v} or more cameras" if f == "min_cameras" else f"format {v}" if f == "format" else ("two arms" if v else "one arm") if f == "bimanual"
+            else f"a {' and '.join([v] if isinstance(v, str) else list(v))} camera" if f == "camera" else f"{f} {v}")
     return f"{what}: {'no' if state == 'violated' else 'the record does not say'}"
 
 
@@ -139,7 +139,12 @@ def _says(c: dict[str, Any], state: str) -> str:
 _GENERIC = frozenset("""robot robots robotic arm arms data dataset datasets table tables demo demos demonstration demonstrations episode
 episodes recording recordings recorded camera cameras cam cams view views fps hz frame frames format version training train policy model
 task tasks set setup collection teleoperated teleoperation manipulation using use used need needs want looking find show list least most
-more fewer than about around with without and the for from that this have has are any some each all one two three which what there""".split())
+more fewer than about around with without and the for from that this have has are any some each all one two three which what there
+over under into onto upon off out through across along between among against during before after above below near beside behind while
+when where who whom whose why how its their his her our your they them she him you were was been being does did doing can could would
+should may might must shall will also only just very much many such other another same different several various both either neither
+not nor but yet then else thus here still even ever never always often again once per via etc collected session sessions operator
+operators lighting""".split())
 _STEM = re.compile(r"(ing|ed|es|s)$")
 
 
@@ -228,6 +233,11 @@ class Workflow:
         elif refers and interp.wants_request:
             turn.route, turn.clarification = "clarify", "Which table should I request? Name it, or ask me to search first."
             turn.answer = turn.clarification + " I have not filed anything."
+        elif refers:
+            # Nothing is on display that "the first one" could mean (nothing was shown, or what was shown has
+            # been withdrawn). Searching for the words of the question would answer about some other table.
+            turn.route, turn.clarification = "clarify", "Which table do you mean? I have none on display for you now; name it, or ask me to search again."
+            turn.answer = turn.clarification
         elif interp.asks_policy and not interp.wants_request and not self._has_need(interp, text):
             turn.answer, turn.route = POLICY, "policy"
         else:
@@ -275,7 +285,9 @@ class Workflow:
         ctx = self.s.ctx
         found = self._search_with_route(turn, need, route)
         if isinstance(found, dict) and found.get("_error"):
-            turn.answer, turn.stop_reason = f"The search failed ({found['_error']}); nothing could be checked, so I am not listing anything.", "tool_failure"
+            turn.answer = (f"The search failed twice ({found['_error']}); nothing could be checked, so I am not listing anything. "
+                           "That is a failure of the search, not a finding about the catalog; please try again.")
+            turn.stop_reason = "tool_failure"
             return
         cands = [c["table_id"] for c in (found.get("tables", []) if isinstance(found, dict) else [])]
         for ident in active.identifiers if active.intent == "known_item" else []:
@@ -339,7 +351,11 @@ class Workflow:
         the same evidence is left; the route rides in the context for this one call."""
         self.s.ctx.extras["route_override"] = route
         try:
-            return self.call(turn, "search_tables", need=need, more=True)
+            found = self.call(turn, "search_tables", need=need, more=True)
+            if isinstance(found, dict) and found.get("_error"):
+                # One more try, asking for less: a reply too large for the executor is the usual cause. Not a loop.
+                found = self.call(turn, "search_tables", need=need, more=False)
+            return found
         finally:
             self.s.ctx.extras.pop("route_override", None)
 
@@ -457,7 +473,7 @@ class Workflow:
         if not turn.tables:
             if unknown_site:
                 lines.append(f"I found {len(unknown_site)} candidate table(s), but the hosting site could not be reached, so none could be verified "
-                             "and I am not listing any. This is not a statement that nothing fits; please try again later.")
+                             "and I am not listing any. That is a failure of the check, not a finding about the catalog; please try again later.")
             elif interp.intent == "known_item":
                 lines.append("No table with that name is in the catalog (or it is gone). I am not listing lookalikes in its place.")
             else:
@@ -518,5 +534,6 @@ def resume(session: Session, convo: Conversation, hidden_owners_now: list[str]) 
         changed["withdrawn_from_history"] += gone
         kept.append([x for x in shown if x not in gone])
     convo.displayed, convo.scope = kept, sorted(hidden)
+    session.set_scope(sorted(hidden))                        # the search filters on this side; it must hold what the servers now hold
     changed["tool_log"] = t.tool_log
     return changed
