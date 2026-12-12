@@ -12,6 +12,12 @@ Two ways to answer the same need, built from the same parts, so they can be comp
 In both, table ids and addresses reach the person only as tools returned them. The check at the
 end (`answer_problems`) refuses an answer that names a table no tool returned, a table that was
 not checked live in this run, a table the site says is gone, or the old address of a moved one.
+It also refuses an answer that says a request was filed, or approved, when no receipt says so.
+
+A request for access is the one write the assistant can make. It is never re-sent on its own:
+when the reply to `request_access` is lost, the tool asks `access_status` what exists before
+anything else happens, and hands the model either the request that was filed (its receipt) or
+the fact that nothing was (see `_reconciling`).
 """
 from __future__ import annotations
 
@@ -28,7 +34,8 @@ from vxagent.mcp_layer.client import Connection
 from vxagent.mcp_layer.host import Host
 from vxagent.runtime.trace import Tracer
 from vxagent.store import Database
-from vxagent.tools.registry import Principal, Tool, ToolContext, ToolRegistry
+from vxagent.mcp_layer.host import RemoteArgs
+from vxagent.tools.registry import Principal, Tool, ToolContext, ToolError, ToolRegistry
 
 from .search.engine import Engine, SearchConfig
 
@@ -108,20 +115,31 @@ class Session:
         for c in self.connections:
             c.close()
 
+    def set_scope(self, hidden_owners: list[str]) -> None:
+        """The person's scope as it is now. The servers enforce it on every call whatever this
+        says; this keeps the search, which filters on this side, in step with them."""
+        self.ctx.extras["hidden_owners"] = list(hidden_owners)
+
 
 def open_session(principal: Principal, engine: Engine, urls: dict[str, str], tokens: dict[str, str] | str, hidden_owners: list[str],
-                 search_cfg: SearchConfig | None = None, db: Database | None = None) -> Session:
-    """Connect to the servers as this person and build the tools the model is offered."""
+                 search_cfg: SearchConfig | None = None, db: Database | None = None, reconcile_writes: bool = True) -> Session:
+    """Connect to the servers as this person and build the tools the model is offered.
+    `reconcile_writes=False` is the behaviour before reconciliation existed, kept so that its
+    cost can be measured."""
     db = db or Database(":memory:")
     registry = ToolRegistry()
     ctx = ToolContext(principal=principal, db=db, tracer=Tracer(db), run_id=f"find_{int(time.time() * 1000)}")
-    ctx.extras.update(found={}, checked={}, searches=[], search_cfg=search_cfg or SearchConfig(name="serving"))
-    visible = {"hidden_owners": hidden_owners}
+    ctx.extras.update(found={}, checked={}, searches=[], search_cfg=search_cfg or SearchConfig(name="serving"),
+                      receipts=[], write_attempts=[], reconcile_writes=reconcile_writes)
+    # Scope is read at every search, not once: a person's groups can change while a conversation is open.
+    ctx.extras["hidden_owners"] = list(hidden_owners)
 
     def search_tables(a: SearchArgs, c: ToolContext) -> Any:
         cfg = c.extras["search_cfg"].but(k=20 if a.more else 10)
-        res = engine.search(a.need, cfg, visible=visible)
-        c.extras["searches"].append({"need": a.need, "ids": res.ids(), "timings_ms": res.timings_ms, "notes": res.notes})
+        route = c.extras.get("route_override") if cfg.understand == "selective" else None
+        res = engine.search(a.need, cfg, visible={"hidden_owners": list(c.extras["hidden_owners"])}, **({"route": route} if route else {}))
+        c.extras["searches"].append({"need": a.need, "ids": res.ids(), "timings_ms": res.timings_ms, "notes": res.notes,
+                                     "pool": res.pool[:100], "route": (res.reading or {}).get("route"), "config": cfg.name})
         for h in res.hits:
             c.extras["found"][h.table_id] = h.source
         if not res.hits:
@@ -160,6 +178,53 @@ def _record_checks(registry: ToolRegistry) -> None:
                     c.extras["checked"][r["table_id"]] = r
             return slim(out)
         tool.fn = fn
+    _reconciling(registry)
+
+
+RECEIPT_STATES = ("pending", "approved")
+
+
+def _reconciling(registry: ToolRegistry) -> None:
+    """Make `request_access` safe to lose a reply on.
+
+    The executor may re-send a read. A write must not be re-sent blind: after a timeout nobody on
+    this side knows whether the request was filed. So the write is taken out of automatic
+    retries, and a failed call is followed, in code, by a look at what exists:
+
+        a request exists   -> the model gets that request, marked `reconciled`, as its receipt
+        nothing exists     -> the model is told so; trying once more is then a first attempt
+
+    Refusals that are facts (not found, unauthorized, invalid arguments) are passed on as they
+    are. Every receipt is kept in ctx.extras["receipts"]; the check at the end holds the answer
+    to them."""
+    write, status = registry.get("request_access"), registry.get("access_status")
+    if write is None:
+        return
+    write.max_retries = 0
+    inner = write.fn
+
+    def fn(a: Any, c: ToolContext) -> Any:
+        tid = str((a.model_dump() if hasattr(a, "model_dump") else dict(a)).get("table_id", ""))
+        c.extras["write_attempts"].append(tid)
+        try:
+            out = inner(a, c)
+        except ToolError as exc:
+            if not c.extras.get("reconcile_writes", True) or status is None or exc.kind in ("not_found", "unauthorized", "invalid_arguments"):
+                raise
+            try:
+                seen = status.fn(RemoteArgs(table_ids=[tid]), c) or []
+            except ToolError:
+                raise ToolError(exc.kind, f"{exc}; and what exists could not be read", hint="do not send the request again; say that its state is unknown") from exc
+            hit = next((u for u in seen if u.get("table_id") == tid and u.get("use") in RECEIPT_STATES), None)
+            if hit is None:
+                raise ToolError(exc.kind, f"{exc}; checked afterwards: no request exists for this table",
+                                hint="nothing was filed; you may send the request once more") from exc
+            out = {**hit, "reconciled": True, "note": "the first reply was lost; this request exists and was not sent again"}
+        if isinstance(out, dict) and out.get("request_id"):
+            c.extras["receipts"].append({"table_id": out.get("table_id", tid), "request_id": out["request_id"], "use": out.get("use"),
+                                         "reconciled": bool(out.get("reconciled"))})
+        return out
+    write.fn = fn
 
 
 def listed_ids(answer: str) -> list[str]:
@@ -193,7 +258,27 @@ def answer_problems(state: AgentState, ctx: ToolContext) -> list[str]:
             problems.append(f"{tid} has moved; show its new address {c['url']} instead of the old one.")
     if len(ids) > MAX_SHOWN:
         problems.append(f"The answer shows {len(ids)} tables; show at most {MAX_SHOWN}.")
+    problems += receipt_problems(state.answer_candidate, ctx.extras.get("receipts", []))
     return problems
+
+
+SAYS_FILED = re.compile(r"\b(?:i(?: have|'ve)?|we(?: have|'ve)?)\s+(?:just\s+|now\s+|already\s+)?(?:requested|filed|submitted|sent)\b"
+                        r"|\b(?:the|your|a)\s+request\s+(?:has been|was|is)\s+(?:filed|submitted|sent|created|made)\b"
+                        r"|\brequest(?:ed)?\s+(?:is|was)?\s*(?:now\s+)?pending\b|\baccess (?:has been|was) requested\b", re.I)
+SAYS_GRANTED = re.compile(r"\b(?:request|access|it)\s+(?:has been|was|is|is now|has now been)\s+(?:approved|granted)\b"
+                          r"|\byou (?:now )?have access\b|\byou(?: are|'re) (?:now )?(?:approved|cleared) to (?:use|train)\b"
+                          r"|\baccess (?:approved|granted)\b", re.I)
+
+
+def receipt_problems(answer: str, receipts: list[dict[str, Any]]) -> list[str]:
+    """An answer may say what the access desk said, and nothing more: no filed request without a
+    receipt, no approval the desk did not report."""
+    out = []
+    if SAYS_FILED.search(answer or "") and not receipts:
+        out.append("The answer says a request was filed, but no request_access call returned a request. File it, or say that it was not filed.")
+    if SAYS_GRANTED.search(answer or "") and not any(r.get("use") == "approved" for r in receipts):
+        out.append("The answer says access is approved or granted, but no tool result says so. A filed request is pending until a mentor decides.")
+    return out
 
 
 def ask(session: Session, need: str, llm: Any, max_iterations: int = 8, state: AgentState | None = None) -> AgentState:
@@ -215,7 +300,8 @@ def outcome(session: Session, state: AgentState) -> dict[str, Any]:
             "tools": [t["tool"] for t in state.tool_log], "tool_errors": [t for t in state.tool_log if not t["ok"]],
             "searches": session.ctx.extras["searches"], "checked": {k: v["state"] for k, v in checked.items()},
             "repairs": state.guard_log, "iterations": state.iterations, "tokens": state.total_tokens,
-            "seconds": round(state.elapsed_s, 2)}
+            "seconds": round(state.elapsed_s, 2), "receipts": list(session.ctx.extras.get("receipts", [])),
+            "write_attempts": list(session.ctx.extras.get("write_attempts", []))}
 
 
 # ---------------------------------------------------------------------------- the fixed pipeline

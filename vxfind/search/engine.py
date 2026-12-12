@@ -1,7 +1,8 @@
 """The read path: from a stated need to at most ten tables.
 
     need (free text)
-      -> understand   optional: a structured reading of the need (robot, fps, size, cameras)
+      -> understand   optional: a structured reading of the need (robot, fps, size, cameras), by a
+                      model (soft, hard) or by rules that filter only on explicit bounds (selective)
       -> retrieve     BM25 over names, descriptions and schemas; kNN over summary vectors
       -> fuse         reciprocal rank fusion of the two lists, by the caller
       -> collapse     one table per family of near-identical tables
@@ -60,6 +61,7 @@ class SearchConfig:
     fields: tuple[tuple[str, float], ...] = tuple(FIELDS.items())
     ident_stop: bool = True                # keep function words out of the match against names and columns
     understand: str = "off"                # off | soft (everything read boosts) | hard (numbers and format filter, the robot boosts)
+                                           # | selective (rules, no model: only explicit bounds filter, identifiers are searched as written; router.py)
     understand_model: str = "small"        # which model reads the need: small | large
     understand_version: str = "u2"         # which reading prompt
     rerank: str = "off"                    # off | small | large
@@ -294,17 +296,28 @@ class Engine:
 
     # ------------------------------------------------------------------ the whole path
 
-    def search(self, need: str, cfg: SearchConfig | None = None, visible: dict[str, Any] | None = None) -> SearchResult:
+    def search(self, need: str, cfg: SearchConfig | None = None, visible: dict[str, Any] | None = None,
+               route: dict[str, Any] | None = None) -> SearchResult:
+        """`route` (selective mode only) is a plan already made by `router.plan`, for a caller that
+        carries requirements across turns; without it the need is read here."""
         cfg = cfg or SearchConfig()
         t: dict[str, float] = {}
         notes: list[str] = []
         t0 = time.perf_counter()
-        reading = self.understand(need, cfg) if cfg.understand != "off" else None
+        if cfg.understand == "selective":
+            from .router import interpret, plan
+            interp = interpret(need)
+            route = route or plan(interp)
+            reading = {"router": interp.as_dict(), "route": route["route"]}
+            filters, boosts, text = list(route["filters"]), list(route["boosts"]), route["text"]
+            notes += route["notes"]
+        else:
+            reading = self.understand(need, cfg) if cfg.understand != "off" else None
+            filters, boosts = self._constraints(reading, cfg.understand == "hard")
+            text = (reading or {}).get("keywords") or need if cfg.understand == "hard" else need
         t["understand"] = (time.perf_counter() - t0) * 1000
-        filters, boosts = self._constraints(reading, cfg.understand == "hard")
         if visible and visible.get("hidden_owners"):
             filters = filters + [{"bool": {"must_not": {"terms": {"owner": visible["hidden_owners"]}}}}]
-        text = (reading or {}).get("keywords") or need if cfg.understand == "hard" else need
         depth = cfg.window * (3 if cfg.collapse else 1)
         lists: dict[str, list[dict[str, Any]]] = {}
         if cfg.retriever in ("bm25", "rrf"):
