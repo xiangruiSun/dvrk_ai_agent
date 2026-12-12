@@ -135,6 +135,7 @@ def t01(d: dict[str, Any]) -> str:
 SECTIONS = [("t01_tool_calling", t01), *[(name, lambda d, fn=fn: fn(d, table)) for name, fn in [*AGENT_TASKS, *AGENT_MORE, *AGENT_TRIALS, *AGENT_ROLES]],
             ("rag_experiments", lambda d: rag(d, table)),
             *[(name, lambda d, fn=fn: fn(d, table)) for name, fn in RAG_TASKS]]
+SECTIONS += [(n, lambda d, fn=fn: fn(d, table)) for n, fn in __import__("report_archive_scorecard").SECTIONS]
 
 
 def main() -> int:
