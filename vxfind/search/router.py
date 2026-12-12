@@ -38,7 +38,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-ROUTER_VERSION = "r1"
+ROUTER_VERSION = "r2"
 STRENGTHS = ("mandatory", "preferred", "ambiguous", "incidental")
 
 _NUM = r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
@@ -70,9 +70,14 @@ PLACEMENTS = ("wrist", "top", "front", "side", "overhead", "head", "gripper")
 _ID_FULL = re.compile(r"\b[A-Za-z0-9][\w.\-]*/[\w.\-]*[A-Za-z0-9]\b")
 _ID_TOKEN = re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:[_\-][A-Za-z0-9]+)+\b")
 _ASK_POLICY = re.compile(r"\b(do i need|need (?:anyone'?s?|an?|any) (?:approval|permission)|who (?:approves|decides)|how (?:do|does|can) (?:i|one|we) (?:get|request) (?:access|approval)|"
-                         r"am i allowed|may i (?:use|train)|is (?:it|this) (?:ok|allowed)|what is the (?:policy|process|procedure)|approval process|can i (?:just )?(?:use|train))\b", re.I)
-_ASK_REQUEST = re.compile(r"\b(request access|ask for access|file (?:a|the) request|apply for access|get me access|request (?:it|that|this|the|approval|permission)|"
-                          r"please request|submit (?:a|the) request)\b", re.I)
+                         r"am i allowed|may i (?:use|train)|is (?:it|this) (?:ok|allowed)|what is the (?:policy|process|procedure)|approval process|can i (?:just )?(?:use|train)|"
+                         r"(?:is|are) [^.?!]{0,40}\b(?:allowed|permitted)|sign-?off|without (?:approval|permission)|what happens (?:after|when|if|once))\b", re.I)
+_ASK_REQUEST = re.compile(r"\b(request access|ask for access|file (?:an?|the) (?:access )?request|apply for access|get me access|request (?:it|that|this|the|approval|permission)|"
+                          r"please request|submit (?:an?|the) (?:access )?request)\b", re.I)
+# r2, FOUND BY THE CONFIRMATORY TASKS: a question ABOUT requesting is not a request. "What happens after I ask for
+# access to a table?" was read as a request and one was filed for the first search result.
+_ABOUT_REQUESTING = re.compile(r"\b(what (?:happens|if|does|do)|after i|once i|when i|if i|before i|how long|how (?:do|does|can|would|should)|who|why|whether|"
+                               r"should i|do i (?:need|have) to)\b[^.!?;]*\b(?:request|ask for|apply for|file)\b", re.I)
 _ORDINAL = re.compile(r"\b(?:the )?(first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th|last|top) (?:one|table|dataset|result)\b|\bthat one\b|\bthe same (?:one|table)\b", re.I)
 _ORD_N = {"first": 1, "1st": 1, "top": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3, "fourth": 4, "4th": 4, "fifth": 5, "5th": 5, "last": -1}
 
@@ -270,7 +275,9 @@ def interpret(need: str) -> Interpretation:
     out.constraints = list(best.values()) + [c for c in cons if c.field == "in_identifier"]
 
     out.asks_policy = bool(_ASK_POLICY.search(need))
-    out.wants_request = bool(_ASK_REQUEST.search(need)) and not re.search(r"\b(do not|don't|without|no need to|not yet)\b[^.;]*\brequest", low)
+    about = bool(_ABOUT_REQUESTING.search(need))
+    out.asks_policy = out.asks_policy or about
+    out.wants_request = bool(_ASK_REQUEST.search(need)) and not about and not re.search(r"\b(do not|don't|without|no need to|not yet)\b[^.;]*\brequest", low)
     m = _ORDINAL.search(need)
     if m:
         out.refers_to_rank = _ORD_N.get((m.group(1) or "first").lower(), 1)

@@ -537,5 +537,6 @@
    },
    "about": "a task in a full sentence, no robot"
   }
- ]
+ ],
+ "after_the_run": "Run once on 2026-12-12 with router r1 / workflow wf1; results in verification/vxfind_d01_confirm.json. x13, x14, x15 were then copied to the development set as g13-g15 and the systems changed (r2 / wf2). This file is therefore spent as a confirmatory set for any later version: new confirmatory tasks must be written by someone who has not seen these."
 }

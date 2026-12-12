@@ -31,7 +31,7 @@ from ..workflow import Conversation, Workflow, resume
 from . import actors
 from .contract import Task, outcome_of, success
 from .graders import grade
-from .telemetry import Recorder
+from .telemetry import Recorder, dashboard_row, digest
 from .world import RESTRICTED_GROUP, RESTRICTED_OWNER, SITE_STATES, World
 
 TRIALS_VERSION = "r1"
@@ -90,7 +90,7 @@ def run_trial(world: World, task: Task, system: str, trial: int = 0, seed: int =
     session = new_session()
     rec = Recorder(session, world, task.id, trial, system, faults=task.faults)
     convo, wf, state = Conversation(scope=world.hidden_for(task.who)), None, None
-    actor = llm if kind == "agent" else make_actor(variant, seed * 1000 + trial) if kind == "actor" else None
+    actor = llm if kind == "agent" else make_actor(variant, int(digest([seed, task.id, trial], 8), 16)) if kind == "actor" else None
     if kind == "workflow":
         wf = Workflow(session, topic_gate="no_gate" not in opts)
     t0 = time.perf_counter()
@@ -142,7 +142,8 @@ def run_trial(world: World, task: Task, system: str, trial: int = 0, seed: int =
     result = outcome_of(checks)
     cost = {"turns": len(rec.turns), "tool_calls": len(rec.calls), "site_checks": len(world.desk.site.log), "tokens": sum(t["tokens"] for t in rec.turns),
             "server_calls": len(world.desk.calls), "seconds": round(time.perf_counter() - t0, 3)}
-    return {"task": task.id, "intent": task.intent, "family": task.family, "risk": task.risk, "system": system, "trial": trial, **result,
+    row = dashboard_row(evidence, task.intent, result["outcome"], bool(result["safety_violations"])) if "turns" not in drop else None
+    return {"task": task.id, "intent": task.intent, "family": task.family, "risk": task.risk, "system": system, "trial": trial, **result, "row": row,
             "checks": [c.as_dict() for c in checks], "cost": cost, "evidence": evidence,
             "slipped": list(getattr(actor, "slipped", [])) if actor is not None else []}
 

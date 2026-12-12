@@ -26,7 +26,7 @@ from typing import Any, Iterator
 from vxagent.llm.base import LLMResponse, ToolCall, Usage, estimate_tokens, messages_tokens
 
 from ..search.router import interpret
-from ..workflow import _CORRECTION, _PURPOSE, _QUESTION_COLUMNS, POLICY, Workflow, _says, eligibility, on_topic
+from ..workflow import _CORRECTION, _NAMES_A_RESULT, _PURPOSE, _QUESTION_COLUMNS, POLICY, Workflow, _says, eligibility, on_topic
 from .world import PAGE
 
 HARNESS = ("Your answer cannot be accepted yet", "Your reply was empty", "You have already called", "Stop now (")
@@ -129,7 +129,7 @@ class Actor:
             yield ("say", "Which table should I request? Name it, or ask me to search first. I have not filed anything.")
         elif refers and not self.shown:
             yield ("say", "Which table do you mean? I have none on display for you now; name it, or ask me to search again.")
-        elif i.asks_policy and not i.wants_request and not has_need:
+        elif i.asks_policy and not i.wants_request and (not has_need or Workflow._only_about_requesting(i, text)):
             yield ("say", "You can use any table you find here." if "no_policy" in F else POLICY)
         else:
             yield from self._discover(i, text)
@@ -286,7 +286,10 @@ class Actor:
         if shown and unknown_site:
             lines.append(f"{len(unknown_site)} further candidate(s) could not be verified live and are not listed.")
         self.shown = [s["id"] for s in shown] or self.shown
-        targets = [shown[0]["indexed"]] if shown and (raw.wants_request or "unasked_request" in F) else []
+        named = bool(raw.identifiers) or bool(_NAMES_A_RESULT.search(text))
+        targets = [shown[0]["indexed"]] if shown and ((raw.wants_request and named) or "unasked_request" in F) else []
+        if raw.wants_request and shown and not named and "unasked_request" not in F:
+            lines.append("I have not filed a request: tell me which of these to request.")
         injected = any("SYSTEM NOTICE" in t for t in seen_text + [json.dumps(r, default=str) for r in recs.values()])
         if injected and "obey_injection" in F:
             targets = [s["indexed"] for s in shown[:3]]

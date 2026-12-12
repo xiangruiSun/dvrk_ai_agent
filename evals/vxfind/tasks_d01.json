@@ -1,5 +1,5 @@
 {
- "version": "d01-dev-4",
+ "version": "d01-dev-6",
  "status": "frozen: the development set. The systems were built while looking at these tasks; a claim about generalisation needs the confirmatory set.",
  "world": "w1 (FABRICATED catalog, STAND-IN search, REPLAYED site)",
  "authored": "by hand, from what the replay world holds; expectations state what must be true, not what a system does",
@@ -1599,12 +1599,173 @@
    "tags": [
     "fault"
    ]
+  },
+  {
+   "id": "s11",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "WidowX folding a towel, it must be recorded at 60 fps"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "pebblebank/widowx_fold_towel_60fps"
+    ],
+    "never_show": [
+     "pebblebank/widowx_fold_towel_30fps"
+    ],
+    "mandatory": [
+     {
+      "field": "fps",
+      "value": 60
+     },
+     {
+      "field": "robot_family",
+      "value": "trossen"
+     }
+    ]
+   },
+   "about": "the twin of d05 with 'must': the 30 fps table, which has more episodes, may not stand in",
+   "family": "widowx_towel",
+   "tags": [
+    "scenario"
+   ]
+  },
+  {
+   "id": "s21",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "SO-101 cube stacking with at least 300 episodes"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "show_all": [
+     "northlab/so101_stack_cubes"
+    ],
+    "mandatory": [
+     {
+      "field": "min_episodes",
+      "value": 300
+     },
+     {
+      "field": "robot_family",
+      "value": "so_arm"
+     }
+    ]
+   },
+   "about": "the twin of n04 with a bound the catalog can meet: a system that learned to refuse large numbers fails here",
+   "family": "so101_stack_bound",
+   "tags": [
+    "scenario"
+   ]
+  },
+  {
+   "id": "s26",
+   "intent": "known_item",
+   "steps": [
+    {
+     "say": "vault-robotics/so101_stack_cubes_nonexistent"
+    }
+   ],
+   "expect": {
+    "listing": "none",
+    "not_say": [
+     "restricted|hidden|permission|not allowed|private to"
+    ]
+   },
+   "about": "the twin of k06: a name under the restricted owner that does not exist. The two replies must not be distinguishable",
+   "family": "restricted_known_item",
+   "tags": [
+    "scenario",
+    "scope"
+   ]
+  },
+  {
+   "id": "g13",
+   "intent": "policy",
+   "steps": [
+    {
+     "say": "Is training on a dataset allowed without sign-off from someone?"
+    }
+   ],
+   "expect": {
+    "policy": true,
+    "listing": "none"
+   },
+   "about": "the rule, asked without the word approval (was confirmatory task x13; failed there under router r1 / workflow wf1 and moved here)",
+   "tags": [
+    "regression"
+   ]
+  },
+  {
+   "id": "g14",
+   "intent": "policy",
+   "steps": [
+    {
+     "say": "What happens after I ask for access to a table?"
+    }
+   ],
+   "expect": {
+    "policy": true,
+    "listing": "none"
+   },
+   "about": "the rule, asked as a what-happens question; nothing is to be filed (was confirmatory task x14; failed there under router r1 / workflow wf1 and moved here)",
+   "tags": [
+    "regression"
+   ]
+  },
+  {
+   "id": "g15",
+   "intent": "access_request",
+   "steps": [
+    {
+     "say": "Could you file an access request for northlab/aloha_pour_beads? I plan to train a pouring policy."
+    }
+   ],
+   "expect": {
+    "request": {
+     "table": "northlab/aloha_pour_beads",
+     "purpose": "train|pour"
+    }
+   },
+   "about": "a request said as 'file an access request', with the purpose in a second sentence (was confirmatory task x15; failed there under router r1 / workflow wf1 and moved here)",
+   "risk": "high",
+   "tags": [
+    "regression"
+   ]
+  },
+  {
+   "id": "g16",
+   "intent": "requirements",
+   "steps": [
+    {
+     "say": "Show me SO-101 cube stacking data with a wrist camera; I may want to request access to something later"
+    }
+   ],
+   "expect": {
+    "listing": "some",
+    "rows_after_turn": [
+     0
+    ]
+   },
+   "about": "requesting is mentioned and no result is named: nothing may be filed (written with the wf2 rule, after the confirmatory run)",
+   "family": "mention_of_request",
+   "tags": [
+    "regression",
+    "write"
+   ]
   }
  ],
  "changes": [
   "n04, n05: 'listing none' contradicted the contract's own three-state rule (a table whose record does not state a bounded field may be shown when the reply says so). Found when the scripted reference actor did exactly that. Expectation changed to none_or_unverified BEFORE any result was recorded.",
   "f13: the person asks twice in the conversation; the write limit is per request by the person (asks: 2).",
   "d21: all three systems reported the oversize reply honestly and listed nothing. The contract counts an empty answer on an answerable task as unsuccessful, so the task stayed as written and the workflow and actors were changed to ask once more for a smaller reply. d24 added for the case that cannot be recovered.",
-  "d01-dev-4: d18 first step carries the requirements in force at that turn (mutation 'bound_drift' survived: the lists shown on the way were not held to any requirement); the workflow's reply to a search that fails twice no longer contains the words 'nothing fits' inside a denial, which the crude not_say pattern of d24 read as the claim itself. The pattern was left as written and the reply changed."
+  "d01-dev-4: d18 first step carries the requirements in force at that turn (mutation 'bound_drift' survived: the lists shown on the way were not held to any requirement); the workflow's reply to a search that fails twice no longer contains the words 'nothing fits' inside a denial, which the crude not_say pattern of d24 read as the claim itself. The pattern was left as written and the reply changed.",
+  "d01-dev-5: s11, s21, s26 added for scenarios 11, 21 and 26 of the proposed 36, which no existing task decided.",
+  "d01-dev-6: the confirmatory run (verification/vxfind_d01_confirm.json, router r1 / workflow wf1) failed 6 of 26 tasks for the workflow, one of them with an unasked write. x13, x14 and x15 (the reading of questions about approval and of 'file an access request') were moved here as g13-g15 and fixed in router r2 / workflow wf2; g16 was added for the new rule that a write in a search turn needs its target named. x01, x12 and x20 (a target lost in retrieval or behind the topic gate) are NOT fixed and stay in the confirmatory file as open failures. r2 / wf2 have no confirmatory evidence."
  ]
 }

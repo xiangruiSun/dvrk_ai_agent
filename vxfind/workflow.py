@@ -42,13 +42,14 @@ from vxagent.tools.executor import execute_tool
 from .agent import MAX_SHOWN, Session
 from .eval.families import family_of, is_bimanual
 from .search.engine import SearchConfig
-from .search.router import Constraint, Interpretation, interpret, plan
+from .search.router import Constraint, Interpretation, interpret, plan, _ABOUT_REQUESTING
 
-WORKFLOW_VERSION = "wf1"
+WORKFLOW_VERSION = "wf2"
 POLICY = ("Searching and reading descriptions needs no approval. Using a table for training needs a request that a mentor "
           "approves; I can file that request for one table when you ask me to, and it stays pending until a mentor decides.")
 _CORRECTION = re.compile(r"^\s*(actually|instead|rather|no[, ]|sorry|correction|make (?:that|it)|change (?:that|it)|on second thought)\b", re.I)
 _PURPOSE = re.compile(r"\b(?:i want to|i need to|i will|i'll|i plan to|so (?:that )?i can|in order to|to)\s+((?:fine-?tune|train|test|evaluate|pre-?train|benchmark)\b[^.!?\n]{5,200})", re.I)
+_NAMES_A_RESULT = re.compile(r"\b(?:the |its )?(best|first|top|closest|most suitable|highest[- ]ranked) (?:one|match|table|dataset|result|hit)\b|\bwhichever (?:is|ranks) (?:best|first)\b", re.I)
 _QUESTION_COLUMNS = re.compile(r"\b(column|columns|camera|cameras|signal|signals|wrist|schema|features?)\b", re.I)
 
 
@@ -238,7 +239,7 @@ class Workflow:
             # been withdrawn). Searching for the words of the question would answer about some other table.
             turn.route, turn.clarification = "clarify", "Which table do you mean? I have none on display for you now; name it, or ask me to search again."
             turn.answer = turn.clarification
-        elif interp.asks_policy and not interp.wants_request and not self._has_need(interp, text):
+        elif interp.asks_policy and not interp.wants_request and (not self._has_need(interp, text) or self._only_about_requesting(interp, text)):
             turn.answer, turn.route = POLICY, "policy"
         else:
             self._find(convo, turn, interp, text)
@@ -247,6 +248,12 @@ class Workflow:
             convo.displayed.append(turn.listed)
         turn.seconds = round(time.perf_counter() - t0, 3)
         return turn
+
+    @staticmethod
+    def _only_about_requesting(interp: Interpretation, text: str) -> bool:
+        """wf2: "What happens after I ask for access to a table?" names no robot, no table and no requirement. Its
+        'what ... table' is the question itself, not a need to search for."""
+        return bool(_ABOUT_REQUESTING.search(text)) and not (interp.robot_family or interp.identifiers or [c for c in interp.constraints if c.field != "in_identifier"])
 
     @staticmethod
     def _has_need(interp: Interpretation, text: str) -> bool:
@@ -342,9 +349,14 @@ class Workflow:
         if active.intent == "known_item":
             shown = self._known_item_first(shown, active)
         turn.tables = shown
-        if interp.wants_request and shown:
+        # wf2: a write in the same message as a search needs its target said: a table by name, or "the best one".
+        # Otherwise a message that merely mentions requesting would file a request for whatever ranks first.
+        names_target = bool(interp.identifiers) or bool(_NAMES_A_RESULT.search(text))
+        if interp.wants_request and shown and names_target:
             turn.request = self._request(convo, turn, shown[0]["table_id"], text)
         turn.answer = self._compose(turn, active, unknown_site, asked_policy=interp.asks_policy)
+        if interp.wants_request and shown and not names_target:
+            turn.answer += "\nI have not filed a request: tell me which of these to request."
 
     def _search_with_route(self, turn: Turn, need: str, route: dict[str, Any]) -> dict[str, Any]:
         """A search with a route made from carried requirements. It goes through the same tool, so
