@@ -1,0 +1,1057 @@
+{
+ "design": "01",
+ "stage": "routing",
+ "ran": "2026-12-12 16:02",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "needs": 334,
+ "labels": "BY CONSTRUCTION (each need is generated from a template that fixes what is mandatory and which table is meant); not human labels",
+ "cohorts": {
+  "HA": 96,
+  "HB": 80,
+  "HC": 32,
+  "HN": 30,
+  "HP": 64,
+  "HZ": 32
+ },
+ "clusters": 101,
+ "policies": {
+  "serving": "the serving configuration: no filter",
+  "universal": "every stated number becomes a hard filter (DECLARED STAND-IN for the model-read filter)",
+  "selective": "router r2: a hard filter only for requirements worded as mandatory, never on a known-item need",
+  "oracle": "the plan the labels imply: the ceiling for any reading of the need"
+ },
+ "means": {
+  "serving": {
+   "HA all_shown_comply@10": 0.0,
+   "HA eligible_member_behind_an_ineligible_head": 0.0,
+   "HA fit@10": 0.1167,
+   "HA some_eligible@10": 0.6562,
+   "HA violating_shown@10": 7.6979,
+   "HB mrr@10": 0.7865,
+   "HC violating_shown@10": 6.4062,
+   "HN mrr@10": 0.4693,
+   "HP all_shown_comply@10": 0.0,
+   "HP eligible_member_behind_an_ineligible_head": 0.0,
+   "HP fit@10": 0.2687,
+   "HP some_eligible@10": 1.0,
+   "HP violating_shown@10": 6.4062,
+   "HZ shows_only_what_does_not_violate": 0.0,
+   "HZ violating_shown@10": 9.125
+  },
+  "universal": {
+   "HA all_shown_comply@10": 0.0938,
+   "HA eligible_member_behind_an_ineligible_head": 0.0,
+   "HA fit@10": 0.1771,
+   "HA some_eligible@10": 0.8542,
+   "HA violating_shown@10": 3.2917,
+   "HB mrr@10": 0.6396,
+   "HC violating_shown@10": 0.0,
+   "HN mrr@10": 0.3974,
+   "HP all_shown_comply@10": 0.125,
+   "HP eligible_member_behind_an_ineligible_head": 0.0,
+   "HP fit@10": 0.1797,
+   "HP some_eligible@10": 0.875,
+   "HP violating_shown@10": 3.0781,
+   "HZ shows_only_what_does_not_violate": 0.5938,
+   "HZ violating_shown@10": 0.5312
+  },
+  "selective": {
+   "HA all_shown_comply@10": 0.0938,
+   "HA eligible_member_behind_an_ineligible_head": 0.0,
+   "HA fit@10": 0.1771,
+   "HA some_eligible@10": 0.8542,
+   "HA violating_shown@10": 3.2917,
+   "HB mrr@10": 0.7865,
+   "HC violating_shown@10": 6.4062,
+   "HN mrr@10": 0.4693,
+   "HP all_shown_comply@10": 0.0,
+   "HP eligible_member_behind_an_ineligible_head": 0.0,
+   "HP fit@10": 0.2672,
+   "HP some_eligible@10": 1.0,
+   "HP violating_shown@10": 6.3906,
+   "HZ shows_only_what_does_not_violate": 0.5938,
+   "HZ violating_shown@10": 0.5312
+  },
+  "oracle": {
+   "HA all_shown_comply@10": 0.0938,
+   "HA eligible_member_behind_an_ineligible_head": 0.0,
+   "HA fit@10": 0.1771,
+   "HA some_eligible@10": 0.8542,
+   "HA violating_shown@10": 3.2917,
+   "HB mrr@10": 0.7865,
+   "HC violating_shown@10": 6.4062,
+   "HN mrr@10": 0.4693,
+   "HP all_shown_comply@10": 0.0,
+   "HP eligible_member_behind_an_ineligible_head": 0.0,
+   "HP fit@10": 0.2672,
+   "HP some_eligible@10": 1.0,
+   "HP violating_shown@10": 6.3906,
+   "HZ shows_only_what_does_not_violate": 0.5938,
+   "HZ violating_shown@10": 0.5312
+  }
+ },
+ "where_the_loss_happens": {
+  "serving": {
+   "HA": {
+    "needs": 96,
+    "an_eligible_exists": 96,
+    "eligible_in_top10": 63,
+    "eligible_in_pool_only": 32,
+    "eligible_never_retrieved": 1
+   },
+   "HZ": {
+    "needs": 32,
+    "shows_a_violating_table": 32
+   },
+   "HP": {
+    "needs": 64,
+    "an_eligible_exists": 64,
+    "eligible_in_top10": 64
+   },
+   "HC": {
+    "needs": 32
+   },
+   "HB": {
+    "needs": 80,
+    "target_in_top10": 80
+   },
+   "HN": {
+    "needs": 30,
+    "target_in_top10": 27,
+    "target_in_pool_only": 3
+   }
+  },
+  "universal": {
+   "HA": {
+    "needs": 96,
+    "an_eligible_exists": 96,
+    "eligible_in_top10": 82,
+    "eligible_in_pool_only": 14
+   },
+   "HZ": {
+    "needs": 32,
+    "empty_list": 14,
+    "shows_a_violating_table": 13,
+    "shows_only_unverified_or_off_topic": 5
+   },
+   "HP": {
+    "needs": 64,
+    "an_eligible_exists": 64,
+    "eligible_in_top10": 56,
+    "eligible_in_pool_only": 8
+   },
+   "HC": {
+    "needs": 32
+   },
+   "HB": {
+    "needs": 80,
+    "target_in_top10": 64,
+    "target_filtered_out": 16
+   },
+   "HN": {
+    "needs": 30,
+    "target_in_top10": 23,
+    "target_filtered_out": 5,
+    "target_in_pool_only": 2
+   }
+  },
+  "selective": {
+   "HA": {
+    "needs": 96,
+    "an_eligible_exists": 96,
+    "eligible_in_top10": 82,
+    "eligible_in_pool_only": 14
+   },
+   "HZ": {
+    "needs": 32,
+    "empty_list": 14,
+    "shows_a_violating_table": 13,
+    "shows_only_unverified_or_off_topic": 5
+   },
+   "HP": {
+    "needs": 64,
+    "an_eligible_exists": 64,
+    "eligible_in_top10": 64
+   },
+   "HC": {
+    "needs": 32
+   },
+   "HB": {
+    "needs": 80,
+    "target_in_top10": 80
+   },
+   "HN": {
+    "needs": 30,
+    "target_in_top10": 27,
+    "target_in_pool_only": 3
+   }
+  },
+  "oracle": {
+   "HA": {
+    "needs": 96,
+    "an_eligible_exists": 96,
+    "eligible_in_top10": 82,
+    "eligible_in_pool_only": 14
+   },
+   "HZ": {
+    "needs": 32,
+    "empty_list": 14,
+    "shows_a_violating_table": 13,
+    "shows_only_unverified_or_off_topic": 5
+   },
+   "HP": {
+    "needs": 64,
+    "an_eligible_exists": 64,
+    "eligible_in_top10": 64
+   },
+   "HC": {
+    "needs": 32
+   },
+   "HB": {
+    "needs": 80,
+    "target_in_top10": 80
+   },
+   "HN": {
+    "needs": 30,
+    "target_in_top10": 27,
+    "target_in_pool_only": 3
+   }
+  }
+ },
+ "paired_against_serving": {
+  "universal": {
+   "HA fit@10": {
+    "difference": 0.0604,
+    "ci95": [
+     0.0354,
+     0.0896
+    ],
+    "units": 96,
+    "clusters": 32,
+    "win_tie_loss": [
+     34,
+     62,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0406,
+     0.0813
+    ],
+    "baseline_mean": 0.1167,
+    "candidate_mean": 0.1771,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0354 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   },
+   "HA all_shown_comply@10": {
+    "difference": 0.0938,
+    "ci95": [
+     0.0417,
+     0.1562
+    ],
+    "units": 96,
+    "clusters": 32,
+    "win_tie_loss": [
+     9,
+     87,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0417,
+     0.1562
+    ],
+    "baseline_mean": 0.0,
+    "candidate_mean": 0.0938,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0417 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   },
+   "HP some_eligible@10": {
+    "difference": -0.125,
+    "ci95": [
+     -0.2188,
+     -0.0469
+    ],
+    "units": 64,
+    "clusters": 32,
+    "win_tie_loss": [
+     0,
+     56,
+     8
+    ],
+    "largest_losses": [
+     [
+      -1.0,
+      "HP011"
+     ],
+     [
+      -1.0,
+      "HP080"
+     ],
+     [
+      -1.0,
+      "HP095"
+     ],
+     [
+      -1.0,
+      "HP101"
+     ],
+     [
+      -1.0,
+      "HP102"
+     ]
+    ],
+    "ci95_if_units_were_independent": [
+     -0.2188,
+     -0.0469
+    ],
+    "baseline_mean": 1.0,
+    "candidate_mean": 0.875,
+    "noninferiority": {
+     "verdict": "inconclusive",
+     "why": "the interval [-0.2188, -0.0469] crosses -0.05: the loss we refuse is neither shown nor ruled out",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": true
+    }
+   },
+   "HB mrr@10": {
+    "difference": -0.1469,
+    "ci95": [
+     -0.2719,
+     -0.0354
+    ],
+    "units": 80,
+    "clusters": 40,
+    "win_tie_loss": [
+     4,
+     60,
+     16
+    ],
+    "largest_losses": [
+     [
+      -1.0,
+      "HB240"
+     ],
+     [
+      -1.0,
+      "HB241"
+     ],
+     [
+      -1.0,
+      "HB242"
+     ],
+     [
+      -1.0,
+      "HB243"
+     ],
+     [
+      -1.0,
+      "HB256"
+     ]
+    ],
+    "ci95_if_units_were_independent": [
+     -0.2333,
+     -0.0625
+    ],
+    "baseline_mean": 0.7865,
+    "candidate_mean": 0.6396,
+    "noninferiority": {
+     "verdict": "inconclusive",
+     "why": "the interval [-0.2719, -0.0354] crosses -0.05: the loss we refuse is neither shown nor ruled out",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": true
+    }
+   },
+   "HN mrr@10": {
+    "difference": -0.0719,
+    "ci95": [
+     -0.1758,
+     0.009
+    ],
+    "units": 30,
+    "clusters": 30,
+    "win_tie_loss": [
+     3,
+     23,
+     4
+    ],
+    "largest_losses": [
+     [
+      -1.0,
+      "HN323"
+     ],
+     [
+      -1.0,
+      "HN332"
+     ],
+     [
+      -0.3333,
+      "HN330"
+     ],
+     [
+      -0.25,
+      "HN310"
+     ]
+    ],
+    "ci95_if_units_were_independent": [
+     -0.1747,
+     0.0098
+    ],
+    "baseline_mean": 0.4693,
+    "candidate_mean": 0.3974,
+    "noninferiority": {
+     "verdict": "inconclusive",
+     "why": "the interval [-0.1758, +0.0090] crosses -0.05: the loss we refuse is neither shown nor ruled out",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": false
+    }
+   },
+   "HZ shows_only_what_does_not_violate": {
+    "difference": 0.5938,
+    "ci95": [
+     0.4062,
+     0.75
+    ],
+    "units": 32,
+    "clusters": 32,
+    "win_tie_loss": [
+     19,
+     13,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.4062,
+     0.75
+    ],
+    "baseline_mean": 0.0,
+    "candidate_mean": 0.5938,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.4062 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   }
+  },
+  "selective": {
+   "HA fit@10": {
+    "difference": 0.0604,
+    "ci95": [
+     0.0354,
+     0.0896
+    ],
+    "units": 96,
+    "clusters": 32,
+    "win_tie_loss": [
+     34,
+     62,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0406,
+     0.0813
+    ],
+    "baseline_mean": 0.1167,
+    "candidate_mean": 0.1771,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0354 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   },
+   "HA all_shown_comply@10": {
+    "difference": 0.0938,
+    "ci95": [
+     0.0417,
+     0.1562
+    ],
+    "units": 96,
+    "clusters": 32,
+    "win_tie_loss": [
+     9,
+     87,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0417,
+     0.1562
+    ],
+    "baseline_mean": 0.0,
+    "candidate_mean": 0.0938,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0417 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   },
+   "HP some_eligible@10": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "units": 64,
+    "clusters": 32,
+    "win_tie_loss": [
+     0,
+     64,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0,
+     0.0
+    ],
+    "baseline_mean": 1.0,
+    "candidate_mean": 1.0,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0000 is above -0.05",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": false
+    }
+   },
+   "HB mrr@10": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "units": 80,
+    "clusters": 40,
+    "win_tie_loss": [
+     0,
+     80,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0,
+     0.0
+    ],
+    "baseline_mean": 0.7865,
+    "candidate_mean": 0.7865,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0000 is above -0.05",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": false
+    }
+   },
+   "HN mrr@10": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "units": 30,
+    "clusters": 30,
+    "win_tie_loss": [
+     0,
+     30,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0,
+     0.0
+    ],
+    "baseline_mean": 0.4693,
+    "candidate_mean": 0.4693,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0000 is above -0.05",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": false
+    }
+   },
+   "HZ shows_only_what_does_not_violate": {
+    "difference": 0.5938,
+    "ci95": [
+     0.4062,
+     0.75
+    ],
+    "units": 32,
+    "clusters": 32,
+    "win_tie_loss": [
+     19,
+     13,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.4062,
+     0.75
+    ],
+    "baseline_mean": 0.0,
+    "candidate_mean": 0.5938,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.4062 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   }
+  },
+  "oracle": {
+   "HA fit@10": {
+    "difference": 0.0604,
+    "ci95": [
+     0.0354,
+     0.0896
+    ],
+    "units": 96,
+    "clusters": 32,
+    "win_tie_loss": [
+     34,
+     62,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0406,
+     0.0813
+    ],
+    "baseline_mean": 0.1167,
+    "candidate_mean": 0.1771,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0354 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   },
+   "HA all_shown_comply@10": {
+    "difference": 0.0938,
+    "ci95": [
+     0.0417,
+     0.1562
+    ],
+    "units": 96,
+    "clusters": 32,
+    "win_tie_loss": [
+     9,
+     87,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0417,
+     0.1562
+    ],
+    "baseline_mean": 0.0,
+    "candidate_mean": 0.0938,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0417 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   },
+   "HP some_eligible@10": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "units": 64,
+    "clusters": 32,
+    "win_tie_loss": [
+     0,
+     64,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0,
+     0.0
+    ],
+    "baseline_mean": 1.0,
+    "candidate_mean": 1.0,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0000 is above -0.05",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": false
+    }
+   },
+   "HB mrr@10": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "units": 80,
+    "clusters": 40,
+    "win_tie_loss": [
+     0,
+     80,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0,
+     0.0
+    ],
+    "baseline_mean": 0.7865,
+    "candidate_mean": 0.7865,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0000 is above -0.05",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": false
+    }
+   },
+   "HN mrr@10": {
+    "difference": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "units": 30,
+    "clusters": 30,
+    "win_tie_loss": [
+     0,
+     30,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.0,
+     0.0
+    ],
+    "baseline_mean": 0.4693,
+    "candidate_mean": 0.4693,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.0000 is above -0.05",
+     "margin": 0.05,
+     "superior": false,
+     "worse_beyond_chance": false
+    }
+   },
+   "HZ shows_only_what_does_not_violate": {
+    "difference": 0.5938,
+    "ci95": [
+     0.4062,
+     0.75
+    ],
+    "units": 32,
+    "clusters": 32,
+    "win_tie_loss": [
+     19,
+     13,
+     0
+    ],
+    "largest_losses": [],
+    "ci95_if_units_were_independent": [
+     0.4062,
+     0.75
+    ],
+    "baseline_mean": 0.0,
+    "candidate_mean": 0.5938,
+    "noninferiority": {
+     "verdict": "noninferior",
+     "why": "the lower bound +0.4062 is above -0.05",
+     "margin": 0.05,
+     "superior": true,
+     "worse_beyond_chance": false
+    }
+   }
+  }
+ },
+ "interpretation": {
+  "router": "r2",
+  "needs": 334,
+  "labels": "BY CONSTRUCTION (the template fixes each constraint's strength); not human labels",
+  "hard_filters": {
+   "correct": 128,
+   "false_hard_filter": 0,
+   "dropped_requirement": 0,
+   "correctly_not_filtered": 128,
+   "wrong_value": 0
+  },
+  "known_item_vs_other_correct": "334/334",
+  "clarification": {
+   "asked_when_needed": 32,
+   "missed": 0,
+   "asked_needlessly": 0
+  },
+  "by_cohort": {
+   "HA": {
+    "needs": 96,
+    "false_hard_filter": 0,
+    "dropped_requirement": 0,
+    "hard_filter_route": 96
+   },
+   "HZ": {
+    "needs": 32,
+    "false_hard_filter": 0,
+    "dropped_requirement": 0,
+    "hard_filter_route": 32
+   },
+   "HP": {
+    "needs": 64,
+    "false_hard_filter": 0,
+    "dropped_requirement": 0,
+    "hard_filter_route": 0
+   },
+   "HC": {
+    "needs": 32,
+    "false_hard_filter": 0,
+    "dropped_requirement": 0,
+    "hard_filter_route": 0
+   },
+   "HB": {
+    "needs": 80,
+    "false_hard_filter": 0,
+    "dropped_requirement": 0,
+    "hard_filter_route": 0
+   },
+   "HN": {
+    "needs": 30,
+    "false_hard_filter": 0,
+    "dropped_requirement": 0,
+    "hard_filter_route": 0
+   }
+  },
+  "examples": {
+   "false_hard_filter": [],
+   "dropped_requirement": [],
+   "wrong_value": [],
+   "missed_clarification": [],
+   "needless_clarification": []
+  }
+ },
+ "hard_filter_confusion": {
+  "unit": "(need, field): a field the need mentions, or the router filters on",
+  "TP": 128,
+  "FP": 0,
+  "FN": 0,
+  "TN": 128,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "CAUTION": "CIRCULAR: the needs were generated from templates written by the author of the router, and their labels follow from the template. A perfect score here shows the router reads its author's phrasing. It is not accuracy on what people write."
+ },
+ "interpretation_on_the_committed_real_needs": {
+  "router": "r2",
+  "what": "REAL committed needs; the reading only. What a route does to the ranking needs the index, which is not here.",
+  "A": {
+   "needs": 60,
+   "routes": {
+    "filtered": 55,
+    "plain": 5
+   },
+   "robot_family_equal_to_spec": "60/60",
+   "fields": {
+    "min_episodes": {
+     "in_spec": 29,
+     "read_as_mandatory_and_equal": 29,
+     "missed": 0,
+     "wrong_value": 0,
+     "extra": 0
+    },
+    "bimanual": {
+     "in_spec": 15,
+     "read_as_mandatory_and_equal": 15,
+     "missed": 0,
+     "wrong_value": 0,
+     "extra": 2
+    },
+    "min_cameras": {
+     "in_spec": 17,
+     "read_as_mandatory_and_equal": 17,
+     "missed": 0,
+     "wrong_value": 0,
+     "extra": 0
+    },
+    "format": {
+     "in_spec": 23,
+     "read_as_mandatory_and_equal": 23,
+     "missed": 0,
+     "wrong_value": 0,
+     "extra": 0
+    },
+    "camera": {
+     "in_spec": 15,
+     "read_as_mandatory_and_equal": 15,
+     "missed": 0,
+     "wrong_value": 0,
+     "extra": 0
+    },
+    "fps": {
+     "in_spec": 11,
+     "read_as_mandatory_and_equal": 11,
+     "missed": 0,
+     "wrong_value": 0,
+     "extra": 0
+    }
+   },
+   "examples": [
+    "extra bimanual=True: 'Which tables have ALOHA bimanual set-up recordings stored as format v2.1 and with at least 200 episodes?'",
+    "extra bimanual=True: 'For training I want ALOHA bimanual set-up data 100 episodes or more.'"
+   ]
+  },
+  "B": {
+   "needs": 110,
+   "routes": {
+    "filtered": 31,
+    "identifier": 5,
+    "plain": 74
+   },
+   "examples": [
+    "[('fps', 15.0)]: 'I need a dataset of a robot performing a light-the-candle task, recorded with three cameras, at 15 fps, with 50 episodes and 13,355 frames t'",
+    "[('fps', 10.0)]: 'I need a dataset of a Panda robot performing a variety of manipulation tasks, including spatial reasoning, object interaction, goal-directed'",
+    "[('fps', 30.0)]: 'I need a dataset that shows a robot approaching a door, stopping, and starting to turn the handle. The robot should be mobile, and the datas'",
+    "[('fps', 10.0)]: 'I need a dataset of a robot routing a cable, with time-series data captured at 10 fps, containing 1,647 episodes and 42,328 frames.'",
+    "[('fps', 30.0), ('bimanual', True)]: 'I need a dataset of a dual-arm robot performing the task of placing trousers on a hanger, with stereo camera views from the top and both wri'",
+    "[('fps', 30.0)]: 'I need a dataset of a robot performing pick-and-place tasks in a structured environment, with sensor data and actions recorded at 30 fps, us'"
+   ]
+  },
+  "C": {
+   "needs": 40,
+   "routes": {
+    "filtered": 2,
+    "plain": 38
+   },
+   "examples": [
+    "[('fps', 30.0)]: 'I need demonstrations of stacking blocks or cups, several hundred episodes, 30 fps.'",
+    "[('fps', 50.0), ('min_cameras', 3)]: 'which datasets were recorded at 50 Hz or faster with at least 3 cameras'"
+   ]
+  },
+  "D": {
+   "needs": 20,
+   "routes": {
+    "filtered": 3,
+    "plain": 17
+   },
+   "examples": [
+    "[('fps', 1000.0)]: 'Franka Panda data recorded at 1000 fps with twelve cameras'",
+    "[('min_episodes', 500000)]: 'Koch arm demonstrations with at least 500,000 episodes'",
+    "[('fps', 240.0)]: 'ALOHA recordings at 240 frames per second with eight camera views'"
+   ]
+  }
+ },
+ "context": {
+  "cuts": [
+   330,
+   240,
+   170,
+   120,
+   80,
+   50,
+   25
+  ],
+  "positions": {
+   "beginning": {
+    "in_the_stored_summary": true,
+    "summary_chars": 1261,
+    "in_the_card_at_cut": {
+     "330": true,
+     "240": true,
+     "170": true,
+     "120": true,
+     "80": true,
+     "50": false,
+     "25": false
+    }
+   },
+   "middle": {
+    "in_the_stored_summary": true,
+    "summary_chars": 1261,
+    "in_the_card_at_cut": {
+     "330": false,
+     "240": false,
+     "170": false,
+     "120": false,
+     "80": false,
+     "50": false,
+     "25": false
+    }
+   },
+   "end": {
+    "in_the_stored_summary": true,
+    "summary_chars": 1261,
+    "in_the_card_at_cut": {
+     "330": false,
+     "240": false,
+     "170": false,
+     "120": false,
+     "80": false,
+     "50": false,
+     "25": false
+    }
+   }
+  },
+  "fields_a_search_card_carries": [
+   "episodes",
+   "fps",
+   "indexed_last_modified",
+   "n",
+   "robot",
+   "summary",
+   "table_id"
+  ],
+  "required_fields_not_on_the_card": [
+   "camera names",
+   "format version",
+   "number of cameras"
+  ],
+  "not_executed": "whether a model's selection stays the same when the sentence moves: needs a model"
+ },
+ "delivery": {
+  "policy": "selective",
+  "needs": 334,
+  "tables_in_top10": 3200,
+  "dead_before_the_live_check": 2,
+  "moved": 20,
+  "changed_since_indexed": 2,
+  "needs_whose_top10_held_a_dead_address": 2,
+  "dead_after_the_live_check": 0,
+  "site_checks": 3200,
+  "checks_per_need": 9.58,
+  "note": "REPLAYED site. After the check a gone table is dropped by construction; the count before it is what serving the index alone would show."
+ },
+ "seconds": 12.1
+}

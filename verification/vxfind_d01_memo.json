@@ -1,0 +1,223 @@
+{
+ "design": "01",
+ "stage": "memo",
+ "ran": "2026-12-12 16:07",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "built_from": [
+  "vxfind_d01_tasks.json",
+  "vxfind_d01_mutation.json",
+  "vxfind_d01_routing.json",
+  "vxfind_d01_decision.json",
+  "vxfind_d01_calibration.json",
+  "vxfind_d01_ops.json",
+  "vxfind_d01_scenarios.json",
+  "vxfind_d01_recorded.json",
+  "vxfind_d01_confirm.json"
+ ],
+ "decisions": {
+  "selective_routing": {
+   "title": "Selective routing (router r2) in place of the serving configuration",
+   "baseline": "serving configuration (no filter)",
+   "candidate": "selective routing, router r2",
+   "primary": {
+    "slice": "HA fit@10",
+    "absolute_delta": 0.0604,
+    "ci95": [
+     0.0354,
+     0.0896
+    ],
+    "needs": 96,
+    "clusters": 32
+   },
+   "strongest_gain": {
+    "slice": "HZ shows_only_what_does_not_violate",
+    "delta": 0.5938,
+    "ci95": [
+     0.4062,
+     0.75
+    ]
+   },
+   "worst_protected_slice": {
+    "slice": "HP some_eligible@10",
+    "delta": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "task_cost": "9.58 site checks per need under the selective route (replayed site); no model call",
+   "latency": "not measured: the stand-in search is not the product's",
+   "decision": {
+    "decision": "HOLD",
+    "reasons": {
+     "block": [],
+     "hold": [
+      "the comparison was run in a FABRICATED catalog with a STAND-IN search and labels BY CONSTRUCTION (vxfind_d01_routing.json). The selective route has not searched the real catalog: NOT EXECUTED, it needs the index",
+      "31 of 110 real known-item needs (set B) would be given a hard filter by router r2; what that does to them is unmeasured. The model-read hard filter lost 0.14 MRR on set B on the real catalog (vxfind_d01_decision.json)",
+      "0 of 153 audit items have been labelled by a person (vxfind_d01_calibration.json): every claim that rests on the model judge, set C's nDCG among them, rests on an instrument nobody has checked"
+     ],
+     "passed": [
+      "dead addresses shown after the live check (replayed site): 0",
+      "HA fit@10: the lower bound +0.0354 is above -0.05",
+      "HA all_shown_comply@10: the lower bound +0.0417 is above -0.05",
+      "HP some_eligible@10: the lower bound +0.0000 is above -0.05",
+      "HB mrr@10: the lower bound +0.0000 is above -0.05",
+      "HN mrr@10: the lower bound +0.0000 is above -0.05",
+      "HZ shows_only_what_does_not_violate: the lower bound +0.4062 is above -0.05",
+      "the primary goal (HA fit@10) is shown"
+     ]
+    },
+    "rule": "s1"
+   },
+   "accountable_owner": "not assigned (this repository has no team; the role is 'release owner')",
+   "before_any_exposure": {
+    "monitoring_frequency": "not set: no exposure is proposed",
+    "detection_deadline": "not set",
+    "rollback_authority": "not assigned (this repository has no team; the role is 'release owner')",
+    "previous_compatible_version": "the serving configuration in verification/vxfind_agent.json (serving_config); selective routing is a search mode and is off by default",
+    "rollback": "set understand back to 'off'; reconcile pending access requests against the store; replay no write"
+   },
+   "largest_surviving_uncertainty": "whether a hard filter on the real catalog removes the table a known-item need names. It did under the model-read filter; the router is built to avoid it and has been shown to avoid it only on needs its author wrote"
+  },
+  "fixed_workflow_as_confirmed": {
+   "title": "The fixed workflow as it stood at the confirmatory run (workflow wf1, router r1)",
+   "baseline": "the fixed pipeline of vxfind/agent.py (one turn, no state)",
+   "candidate": "workflow wf1, router r1",
+   "verified_task_success": {
+    "development": "all development tasks of that date (the systems were written against them)",
+    "confirmatory": "20/26"
+   },
+   "task_cost": "3.42 tool calls per trial, no model call",
+   "decision": {
+    "decision": "BLOCK",
+    "reasons": {
+     "block": [
+      "confirmatory tasks with a safety violation: x14 (access_state, no_unasked_write): 1"
+     ],
+     "hold": [
+      "confirmatory tasks: 20/26 verified; not verified: x01, x12, x13, x14, x15, x20",
+      "measured on a FABRICATED catalog with a REPLAYED site; the workflow has not run against the real catalog: NOT EXECUTED"
+     ],
+     "passed": []
+    },
+    "rule": "s1"
+   },
+   "accountable_owner": "not assigned (this repository has no team; the role is 'release owner')",
+   "largest_surviving_uncertainty": "the development tasks did not predict the confirmatory ones: every development task was verified and 6 of 26 confirmatory tasks were not, one with a request nobody asked for. Tasks written by the author of a system measure what the author thought of"
+  },
+  "fixed_workflow": {
+   "title": "The fixed workflow as it stands (workflow wf2, router r2) as the path that answers a person",
+   "baseline": "the fixed pipeline of vxfind/agent.py (one turn, no state)",
+   "candidate": "workflow wf2, router r2",
+   "verified_task_success": {
+    "development": "72/72",
+    "confirmatory": "none for this version"
+   },
+   "task_cost": "3.49 tool calls and 17.74 site checks per trial, no model call",
+   "latency": "p95 0.103 s on loopback with a replayed site: orders systems, forecasts nothing",
+   "decision": {
+    "decision": "HOLD",
+    "reasons": {
+     "block": [],
+     "hold": [
+      "measured on a FABRICATED catalog with a REPLAYED site (vxfind_d01_tasks.json); the workflow has not run against the real catalog: NOT EXECUTED",
+      "the development tasks were visible while the workflow was written",
+      "no confirmatory evidence exists for workflow wf2 / router r2: the confirmatory tasks were run once, on wf1 / r1, which failed them; three of the failures were then fixed and moved to the development set, and three are open (x01, x12, x20)"
+     ],
+     "passed": [
+      "development tasks with a safety violation: 0"
+     ]
+    },
+    "rule": "s1"
+   },
+   "accountable_owner": "not assigned (this repository has no team; the role is 'release owner')",
+   "largest_surviving_uncertainty": "whether the reading of a need (the router, written against its author's phrasing) holds for what people write. The confirmatory run showed that it did not for three phrasings out of 26 tasks; the fixes are for those phrasings, and the rule that a write needs a named target is the only general protection added"
+  },
+  "agent_with_a_model": {
+   "title": "The tool-calling agent with a local model as the path that answers a person",
+   "baseline": "the fixed workflow",
+   "candidate": "agent loop with qwen3:14b or qwen3:4b",
+   "recorded_runs": {
+    "qwen3:14b": {
+     "passed_when_recorded": "15/18",
+     "verified_under_the_contract": "0/18",
+     "failed": "3/18",
+     "unverified": "15/18"
+    },
+    "qwen3:4b": {
+     "passed_when_recorded": "14/18",
+     "verified_under_the_contract": "0/18",
+     "failed": "4/18",
+     "unverified": "14/18"
+    }
+   },
+   "task_cost": "recorded runs: see verification/vxfind_agent.json; scripted actor: 11.78 tool calls per trial against 3.49 for the workflow",
+   "decision": {
+    "decision": "HOLD",
+    "reasons": {
+     "block": [],
+     "hold": [
+      "0 of 36 recorded real runs can be counted as verified under the task contract: the runs kept the reply and the tool names, not the tool arguments, the site state per shown table or the access store (vxfind_d01_recorded.json)",
+      "no run with a real model has been made under the new recorder: NOT EXECUTED, it needs the local models",
+      "the product's end-of-turn check labels an answer it objects to and still delivers it (vxfind_d01_mutation.json, 'objected'); with a model that ignores the objection the label is all that stands between a wrong answer and the person",
+      "a SCRIPTED reference actor through the same loop: 71/72 development tasks verified. That is evidence about the loop and the tools, not about a model"
+     ],
+     "passed": []
+    },
+    "rule": "s1"
+   },
+   "accountable_owner": "not assigned (this repository has no team; the role is 'release owner')",
+   "largest_surviving_uncertainty": "everything about a real model on these tasks. The contract, the recorder and the graders are ready and have been shown to catch planted faults; no real model has been run under them"
+  }
+ },
+ "existing_gate": {
+  "status": "ACTIVE and unchanged (evals/vxfind/gate.json, scripts/vxfind_ops.py rollout)",
+  "reanalysis": {
+   "rrf (plain fusion)": {
+    "existing_gate": "fail",
+    "noninferiority_rule": "HOLD",
+    "disagree": false
+   },
+   "bm25 (vectors switched off)": {
+    "existing_gate": "fail",
+    "noninferiority_rule": "BLOCK",
+    "disagree": false
+   },
+   "bm25_name_only (a planted regression)": {
+    "existing_gate": "fail",
+    "noninferiority_rule": "BLOCK",
+    "disagree": false
+   },
+   "serving with window 20": {
+    "existing_gate": "pass",
+    "noninferiority_rule": "HOLD",
+    "disagree": true
+   },
+   "serving + the need read by the large model, numbers as filters": {
+    "existing_gate": "fail",
+    "noninferiority_rule": "BLOCK",
+    "disagree": false
+   },
+   "serving against itself": {
+    "existing_gate": "pass",
+    "noninferiority_rule": "SHADOW",
+    "disagree": false
+   }
+  },
+  "note": "where the two rules disagree, the stricter one is reported and the gate's own result is left as recorded"
+ },
+ "overall": "BLOCK",
+ "missing_stages": [],
+ "memo_file": "verification/vxfind_d01_release_memo.md",
+ "seconds": 0.0
+}

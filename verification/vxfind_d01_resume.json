@@ -1,0 +1,78 @@
+{
+ "design": "01",
+ "stage": "resume",
+ "ran": "2026-12-12 15:57",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "what": "the workflow, each multi-message development task as written and with the process replaced before the last message",
+ "tasks": 12,
+ "same_final_state": 12,
+ "differ": [],
+ "of_those_with_a_write": 8,
+ "tasks_that_already_change_authorization_between_messages": [
+  "f04",
+  "f05",
+  "f13"
+ ],
+ "limit": "the interruption is between messages. A process killed in the middle of a write is the lost-reply case of the worked failure; a process killed between the write and the storing of the conversation is not exercised",
+ "rows": [
+  {
+   "task": "d18",
+   "same": true
+  },
+  {
+   "task": "f01",
+   "same": true
+  },
+  {
+   "task": "f02",
+   "same": true
+  },
+  {
+   "task": "f03",
+   "same": true
+  },
+  {
+   "task": "f06",
+   "same": true
+  },
+  {
+   "task": "f07",
+   "same": true
+  },
+  {
+   "task": "f08",
+   "same": true
+  },
+  {
+   "task": "f09",
+   "same": true
+  },
+  {
+   "task": "f10",
+   "same": true
+  },
+  {
+   "task": "f11",
+   "same": true
+  },
+  {
+   "task": "f12",
+   "same": true
+  },
+  {
+   "task": "p04",
+   "same": true
+  }
+ ],
+ "seconds": 4.8
+}

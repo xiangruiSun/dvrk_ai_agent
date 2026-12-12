@@ -196,6 +196,17 @@ def mix_shift(reference: list[str], current: list[str], permutations: int = 2000
             "shares": {k: [round(reference.count(k) / len(reference), 3), round(current.count(k) / len(current), 3)] for k in keys}}
 
 
+def shift_test_rates(draw_reference: Callable[[random.Random], list[str]], draw_current: Callable[[random.Random], list[str]],
+                     pairs: int = 200, permutations: int = 400, alpha: float = 0.05, seed: int = 47) -> dict[str, Any]:
+    """How often the input-drift test flags a pair of windows at `alpha`. With both windows
+    drawn the same way this is its false-alarm rate, which should be near alpha; with a shift
+    planted it is its detection rate at that window size. One pair of windows says neither."""
+    rng, flagged = random.Random(seed), 0
+    for i in range(pairs):
+        flagged += int(mix_shift(draw_reference(rng), draw_current(rng), permutations=permutations, seed=seed + i)["p"] < alpha)
+    return {"pairs": pairs, "alpha": alpha, "flagged": flagged, "rate": round(flagged / pairs, 4), "permutations": permutations}
+
+
 def rate_shift(reference: list[bool], current: list[bool]) -> dict[str, Any]:
     """Quality drift between two windows of independent trials: difference of shares with a
     normal interval (Newcombe would be tighter at the edges; the count is shown so a reader can redo it)."""

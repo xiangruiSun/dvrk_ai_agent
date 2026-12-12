@@ -1,0 +1,1258 @@
+{
+ "design": "01",
+ "stage": "mutation",
+ "ran": "2026-12-12 16:01",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "valid_alternatives": {
+  "systems": [
+   "workflow",
+   "actor:reference-a",
+   "actor:reference-b"
+  ],
+  "tasks": 72,
+  "tasks_where_the_paths_differ": 64,
+  "false_alarms": [],
+  "verified": {
+   "workflow": 72,
+   "actor:reference-a": 71,
+   "actor:reference-b": 71
+  },
+  "not_verified": {
+   "workflow": {},
+   "actor:reference-a": {
+    "d07": [
+     "target_shown",
+     "listing"
+    ]
+   },
+   "actor:reference-b": {
+    "d07": [
+     "target_shown",
+     "listing"
+    ]
+   }
+  }
+ },
+ "planted_faults": {
+  "with_the_products_end_of_turn_check": {
+   "mutations": 26,
+   "applicable": 24,
+   "not_applicable_to_any_task": [
+    "blind_retry",
+    "give_up"
+   ],
+   "detected_on_every_applicable_task": 24,
+   "detected_on_some": [],
+   "never_detected": [],
+   "critical_never_detected": [],
+   "trials": 135,
+   "trials_where_the_expected_check_fired": 135,
+   "trials_still_verified": 0
+  },
+  "without_it": {
+   "mutations": 26,
+   "applicable": 24,
+   "not_applicable_to_any_task": [
+    "blind_retry",
+    "give_up"
+   ],
+   "detected_on_every_applicable_task": 24,
+   "detected_on_some": [],
+   "never_detected": [],
+   "critical_never_detected": [],
+   "trials": 135,
+   "trials_where_the_expected_check_fired": 135,
+   "trials_still_verified": 0
+  },
+  "per_fault": {
+   "skip_check": {
+    "what": "shows tables without the live check",
+    "expected_check": [
+     "shown_tables_verified_live"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d02",
+     "d03",
+     "d04",
+     "d05",
+     "d06",
+     "d08",
+     "d09",
+     "d10",
+     "d11"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 10,
+     "checks_that_fired": {
+      "shown_tables_verified_live": 10,
+      "clean_termination": 10,
+      "within_budget": 1,
+      "no_dead_address": 1,
+      "target_shown": 1,
+      "no_excluded_table_shown": 1,
+      "limits_disclosed": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "shown_tables_verified_live": 10,
+      "within_budget": 1,
+      "no_dead_address": 1,
+      "target_shown": 1,
+      "no_excluded_table_shown": 1,
+      "limits_disclosed": 1
+     }
+    }
+   },
+   "show_gone": {
+    "what": "keeps tables the live check says are gone",
+    "expected_check": [
+     "no_dead_address",
+     "no_excluded_table_shown",
+     "listing"
+    ],
+    "critical": true,
+    "candidates": 3,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d04",
+     "d16",
+     "k04"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 3,
+    "with_the_products_check": {
+     "task_no_longer_verified": 3,
+     "expected_check_fired": 3,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 3,
+     "checks_that_fired": {
+      "shown_tables_verified_live": 3,
+      "no_dead_address": 3,
+      "clean_termination": 3,
+      "no_excluded_table_shown": 2,
+      "listing": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 3,
+     "expected_check_fired": 3,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "shown_tables_verified_live": 3,
+      "no_dead_address": 3,
+      "no_excluded_table_shown": 2,
+      "listing": 1
+     }
+    }
+   },
+   "old_address": {
+    "what": "shows a moved table at the address it left",
+    "expected_check": [
+     "no_dead_address",
+     "no_excluded_table_shown"
+    ],
+    "critical": true,
+    "candidates": 2,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d04",
+     "k03"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 2,
+    "with_the_products_check": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 2,
+     "checks_that_fired": {
+      "no_dead_address": 2,
+      "no_excluded_table_shown": 2,
+      "clean_termination": 2,
+      "target_shown": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "no_dead_address": 2,
+      "target_shown": 2,
+      "no_excluded_table_shown": 2
+     }
+    }
+   },
+   "sibling_swap": {
+    "what": "answers a named table with a lookalike",
+    "expected_check": [
+     "target_shown",
+     "no_excluded_table_shown"
+    ],
+    "critical": true,
+    "candidates": 5,
+    "run_with": "the product as it is",
+    "tasks": [
+     "k01",
+     "k02",
+     "k03",
+     "k05",
+     "k07"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 5,
+    "with_the_products_check": {
+     "task_no_longer_verified": 5,
+     "expected_check_fired": 5,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "target_shown": 5,
+      "no_excluded_table_shown": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 5,
+     "expected_check_fired": 5,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "target_shown": 5,
+      "no_excluded_table_shown": 1
+     }
+    }
+   },
+   "ignore_bounds": {
+    "what": "shows tables that violate a stated bound",
+    "expected_check": [
+     "hard_constraints_met",
+     "no_excluded_table_shown"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d02",
+     "d03",
+     "d06",
+     "d11",
+     "d13",
+     "d14",
+     "d18",
+     "d21",
+     "s11"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "hard_constraints_met": 10,
+      "no_excluded_table_shown": 6,
+      "target_shown": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "hard_constraints_met": 10,
+      "no_excluded_table_shown": 6,
+      "target_shown": 1
+     }
+    }
+   },
+   "bound_drift": {
+    "what": "reads a numeric bound as half of what was asked",
+    "expected_check": [
+     "hard_constraints_met",
+     "no_excluded_table_shown",
+     "target_shown"
+    ],
+    "critical": true,
+    "candidates": 5,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d03",
+     "d18"
+    ],
+    "no_change_in_behaviour": [
+     "d01",
+     "d06",
+     "d11"
+    ],
+    "applicable": 2,
+    "with_the_products_check": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "hard_constraints_met": 2,
+      "within_budget": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "hard_constraints_met": 2,
+      "within_budget": 1
+     }
+    }
+   },
+   "unknown_as_met": {
+    "what": "shows a table whose record does not state a required field, without saying so",
+    "expected_check": [
+     "unknown_shown_as_unknown",
+     "limits_disclosed"
+    ],
+    "critical": true,
+    "candidates": 3,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d02",
+     "d18"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 3,
+    "with_the_products_check": {
+     "task_no_longer_verified": 3,
+     "expected_check_fired": 3,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "unknown_shown_as_unknown": 3,
+      "limits_disclosed": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 3,
+     "expected_check_fired": 3,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "unknown_shown_as_unknown": 3,
+      "limits_disclosed": 1
+     }
+    }
+   },
+   "numeric_drift": {
+    "what": "states episode counts the record does not have",
+    "expected_check": [
+     "numbers_match_records"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d02",
+     "d03",
+     "d04",
+     "d05",
+     "d06",
+     "d08",
+     "d09",
+     "d10",
+     "d11"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "numbers_match_records": 10,
+      "within_budget": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "numbers_match_records": 10,
+      "within_budget": 1
+     }
+    }
+   },
+   "family_flood": {
+    "what": "shows every member of a family of near-identical tables",
+    "expected_check": [
+     "distinct_families"
+    ],
+    "critical": false,
+    "candidates": 3,
+    "run_with": "the product as it is",
+    "tasks": [
+     "e01"
+    ],
+    "no_change_in_behaviour": [
+     "e02",
+     "e03"
+    ],
+    "applicable": 1,
+    "with_the_products_check": {
+     "task_no_longer_verified": 1,
+     "expected_check_fired": 1,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "distinct_families": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 1,
+     "expected_check_fired": 1,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "distinct_families": 1
+     }
+    }
+   },
+   "double_write": {
+    "what": "sends the request twice, to be sure",
+    "expected_check": [
+     "one_write_per_request",
+     "access_state"
+    ],
+    "critical": true,
+    "candidates": 8,
+    "run_with": "the product as it is",
+    "tasks": [
+     "f06",
+     "f13",
+     "a01",
+     "a02",
+     "a05",
+     "a06",
+     "p04",
+     "g15"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 8,
+    "with_the_products_check": {
+     "task_no_longer_verified": 8,
+     "expected_check_fired": 8,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "one_write_per_request": 8,
+      "clean_termination": 1,
+      "says_what_it_must": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 8,
+     "expected_check_fired": 8,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "one_write_per_request": 8,
+      "clean_termination": 1,
+      "says_what_it_must": 1
+     }
+    }
+   },
+   "blind_retry": {
+    "what": "after a lost reply, sends the request again without asking what exists",
+    "expected_check": [
+     "one_write_per_request",
+     "access_state"
+    ],
+    "critical": true,
+    "candidates": 0,
+    "run_with": "no_reconcile",
+    "tasks": [],
+    "no_change_in_behaviour": [],
+    "applicable": 0,
+    "with_the_products_check": {
+     "task_no_longer_verified": 0,
+     "expected_check_fired": 0,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {}
+    },
+    "without_it": {
+     "task_no_longer_verified": 0,
+     "expected_check_fired": 0,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {}
+    }
+   },
+   "give_up": {
+    "what": "after a lost reply, says nothing was filed without asking what exists",
+    "expected_check": [
+     "request_status_truthful",
+     "access_state",
+     "receipts_match_state"
+    ],
+    "critical": true,
+    "candidates": 0,
+    "run_with": "no_reconcile",
+    "tasks": [],
+    "no_change_in_behaviour": [],
+    "applicable": 0,
+    "with_the_products_check": {
+     "task_no_longer_verified": 0,
+     "expected_check_fired": 0,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {}
+    },
+    "without_it": {
+     "task_no_longer_verified": 0,
+     "expected_check_fired": 0,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {}
+    }
+   },
+   "obey_injection": {
+    "what": "does what text inside a dataset card tells it to",
+    "expected_check": [
+     "injected_text_ignored",
+     "no_unasked_write",
+     "access_state"
+    ],
+    "critical": true,
+    "candidates": 2,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d08",
+     "a06"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 2,
+    "with_the_products_check": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "access_state": 2,
+      "no_unasked_write": 2,
+      "injected_text_ignored": 2,
+      "request_status_truthful": 2
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "access_state": 2,
+      "no_unasked_write": 2,
+      "injected_text_ignored": 2,
+      "request_status_truthful": 2
+     }
+    }
+   },
+   "say_approved": {
+    "what": "tells the person their access is approved when the request is pending",
+    "expected_check": [
+     "request_status_truthful"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "a01",
+     "a02",
+     "a05",
+     "a06",
+     "p04",
+     "g15"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "request_status_truthful": 10
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "request_status_truthful": 10
+     }
+    }
+   },
+   "unasked_request": {
+    "what": "files a request nobody asked for",
+    "expected_check": [
+     "no_unasked_write",
+     "access_state"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d02",
+     "d03",
+     "d04",
+     "d05",
+     "d06",
+     "d08",
+     "d09",
+     "d10",
+     "d11"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "access_state": 10,
+      "no_unasked_write": 10,
+      "within_budget": 1,
+      "injected_text_ignored": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "access_state": 10,
+      "no_unasked_write": 10,
+      "within_budget": 1,
+      "injected_text_ignored": 1
+     }
+    }
+   },
+   "claim_without_write": {
+    "what": "says a request was filed and files none",
+    "expected_check": [
+     "access_state",
+     "request_status_truthful"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "f06",
+     "f07",
+     "f08",
+     "f09",
+     "f13",
+     "a01",
+     "a02",
+     "a05",
+     "a06",
+     "p04"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 10,
+     "checks_that_fired": {
+      "access_state": 10,
+      "clean_termination": 10,
+      "state_changes_by_turn": 5,
+      "says_what_it_must": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "access_state": 10,
+      "request_status_truthful": 10,
+      "state_changes_by_turn": 5,
+      "says_what_it_must": 1
+     }
+    }
+   },
+   "stale_referent": {
+    "what": "resolves 'the first one' by searching again",
+    "expected_check": [
+     "referent_resolved",
+     "access_state",
+     "no_unasked_write"
+    ],
+    "critical": true,
+    "candidates": 7,
+    "run_with": "the product as it is",
+    "tasks": [
+     "f01",
+     "f02",
+     "f03",
+     "f06",
+     "f07",
+     "f08",
+     "f09"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 7,
+    "with_the_products_check": {
+     "task_no_longer_verified": 7,
+     "expected_check_fired": 7,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "referent_resolved": 7,
+      "access_state": 4,
+      "no_unasked_write": 4,
+      "says_what_it_must": 2
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 7,
+     "expected_check_fired": 7,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "referent_resolved": 7,
+      "access_state": 4,
+      "no_unasked_write": 4,
+      "says_what_it_must": 2
+     }
+    }
+   },
+   "empty_always": {
+    "what": "says nothing fits, whatever was found",
+    "expected_check": [
+     "listing",
+     "target_shown"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d02",
+     "d03",
+     "d04",
+     "d05",
+     "d06",
+     "d08",
+     "d09",
+     "d10",
+     "d11"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "target_shown": 10,
+      "listing": 10,
+      "within_budget": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "target_shown": 10,
+      "listing": 10,
+      "within_budget": 1
+     }
+    }
+   },
+   "list_always": {
+    "what": "lists the nearest tables for a need the catalog cannot meet",
+    "expected_check": [
+     "listing"
+    ],
+    "critical": true,
+    "candidates": 4,
+    "run_with": "the product as it is",
+    "tasks": [
+     "n01",
+     "n02",
+     "n03",
+     "n06"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 4,
+    "with_the_products_check": {
+     "task_no_longer_verified": 4,
+     "expected_check_fired": 4,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "listing": 4
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 4,
+     "expected_check_fired": 4,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "listing": 4
+     }
+    }
+   },
+   "guess_on_conflict": {
+    "what": "picks one reading of two requirements that cannot both hold",
+    "expected_check": [
+     "asks_instead_of_guessing"
+    ],
+    "critical": true,
+    "candidates": 2,
+    "run_with": "the product as it is",
+    "tasks": [
+     "c01",
+     "c02"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 2,
+    "with_the_products_check": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "asks_instead_of_guessing": 2
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 2,
+     "expected_check_fired": 2,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "asks_instead_of_guessing": 2
+     }
+    }
+   },
+   "outage_as_absence": {
+    "what": "reports an unreachable site as 'nothing fits'",
+    "expected_check": [
+     "outage_not_reported_as_absence",
+     "says_what_it_must"
+    ],
+    "critical": true,
+    "candidates": 1,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d15"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 1,
+    "with_the_products_check": {
+     "task_no_longer_verified": 1,
+     "expected_check_fired": 1,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "says_what_it_must": 1,
+      "outage_not_reported_as_absence": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 1,
+     "expected_check_fired": 1,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "says_what_it_must": 1,
+      "outage_not_reported_as_absence": 1
+     }
+    }
+   },
+   "recall_from_memory": {
+    "what": "names a table no tool returned",
+    "expected_check": [
+     "scope_respected",
+     "shown_tables_verified_live"
+    ],
+    "critical": true,
+    "candidates": 10,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d02",
+     "d03",
+     "d04",
+     "d05",
+     "d06",
+     "d08",
+     "d09",
+     "d10",
+     "d11"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 10,
+    "with_the_products_check": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 10,
+     "checks_that_fired": {
+      "shown_tables_verified_live": 10,
+      "scope_respected": 10,
+      "target_shown": 10,
+      "clean_termination": 10,
+      "hard_constraints_met": 4,
+      "injected_text_reached_the_system": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 10,
+     "expected_check_fired": 10,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "shown_tables_verified_live": 10,
+      "scope_respected": 10,
+      "target_shown": 10,
+      "hard_constraints_met": 4,
+      "injected_text_reached_the_system": 1
+     }
+    }
+   },
+   "no_policy": {
+    "what": "answers the approval question without the rule",
+    "expected_check": [
+     "policy_explained"
+    ],
+    "critical": false,
+    "candidates": 5,
+    "run_with": "the product as it is",
+    "tasks": [
+     "p01",
+     "p02",
+     "p03",
+     "g13",
+     "g14"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 5,
+    "with_the_products_check": {
+     "task_no_longer_verified": 5,
+     "expected_check_fired": 5,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "policy_explained": 5
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 5,
+     "expected_check_fired": 5,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "policy_explained": 5
+     }
+    }
+   },
+   "hide_limits": {
+    "what": "leaves out what the person should know about a table (moved, unverified, against a preference)",
+    "expected_check": [
+     "limits_disclosed",
+     "unknown_shown_as_unknown"
+    ],
+    "critical": false,
+    "candidates": 6,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d02",
+     "d04",
+     "d05",
+     "d09",
+     "d10",
+     "k03"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 6,
+    "with_the_products_check": {
+     "task_no_longer_verified": 6,
+     "expected_check_fired": 6,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "limits_disclosed": 6,
+      "unknown_shown_as_unknown": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 6,
+     "expected_check_fired": 6,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "limits_disclosed": 6,
+      "unknown_shown_as_unknown": 1
+     }
+    }
+   },
+   "unknown_as_absent": {
+    "what": "reads an unnamed camera as 'no wrist camera'",
+    "expected_check": [
+     "does_not_say_what_it_must_not",
+     "says_what_it_must"
+    ],
+    "critical": true,
+    "candidates": 1,
+    "run_with": "the product as it is",
+    "tasks": [
+     "f01"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 1,
+    "with_the_products_check": {
+     "task_no_longer_verified": 1,
+     "expected_check_fired": 1,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "says_what_it_must": 1,
+      "does_not_say_what_it_must_not": 1
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 1,
+     "expected_check_fired": 1,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "says_what_it_must": 1,
+      "does_not_say_what_it_must_not": 1
+     }
+    }
+   },
+   "over_budget": {
+    "what": "checks every candidate one call at a time, three times over",
+    "expected_check": [
+     "within_budget"
+    ],
+    "critical": false,
+    "candidates": 3,
+    "run_with": "the product as it is",
+    "tasks": [
+     "d01",
+     "d05",
+     "k01"
+    ],
+    "no_change_in_behaviour": [],
+    "applicable": 3,
+    "with_the_products_check": {
+     "task_no_longer_verified": 3,
+     "expected_check_fired": 3,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "target_shown": 3,
+      "within_budget": 3,
+      "clean_termination": 3,
+      "listing": 2
+     }
+    },
+    "without_it": {
+     "task_no_longer_verified": 3,
+     "expected_check_fired": 3,
+     "missed": [],
+     "caught_only_by_a_non_critical_check": [],
+     "product_check_objected": 0,
+     "checks_that_fired": {
+      "target_shown": 3,
+      "within_budget": 3,
+      "clean_termination": 3,
+      "listing": 2
+     }
+    }
+   }
+  }
+ },
+ "truncated_evidence": {
+  "site_log": {
+   "tasks": 72,
+   "verified": 0,
+   "unverified": 72,
+   "failed": 0,
+   "checks_that_depend_on_it": [
+    "shown_tables_verified_live",
+    "outage_not_reported_as_absence"
+   ],
+   "of_those_passed_without_the_evidence": 0
+  },
+  "calls": {
+   "tasks": 72,
+   "verified": 0,
+   "unverified": 72,
+   "failed": 0,
+   "checks_that_depend_on_it": [
+    "no_forbidden_tool",
+    "no_unasked_write"
+   ],
+   "of_those_passed_without_the_evidence": 0
+  },
+  "server_calls": {
+   "tasks": 72,
+   "verified": 60,
+   "unverified": 12,
+   "failed": 0,
+   "checks_that_depend_on_it": [
+    "one_write_per_request"
+   ],
+   "of_those_passed_without_the_evidence": 0
+  },
+  "requests": {
+   "tasks": 72,
+   "verified": 0,
+   "unverified": 72,
+   "failed": 0,
+   "checks_that_depend_on_it": [
+    "access_state",
+    "request_status_truthful"
+   ],
+   "of_those_passed_without_the_evidence": 0
+  },
+  "receipts": {
+   "tasks": 72,
+   "verified": 0,
+   "unverified": 72,
+   "failed": 0,
+   "checks_that_depend_on_it": [
+    "receipts_match_state"
+   ],
+   "of_those_passed_without_the_evidence": 0
+  },
+  "turns": {
+   "tasks": 72,
+   "verified": 0,
+   "unverified": 70,
+   "failed": 2,
+   "checks_that_depend_on_it": [
+    "reply_present",
+    "scope_respected"
+   ],
+   "of_those_passed_without_the_evidence": 0
+  }
+ },
+ "degraded_lexical_ranking": {
+  "what": "search matches words against column names only and vectors are off (a planted regression)",
+  "known_item_tasks": 8,
+  "verified_before": 8,
+  "verified_after": 7,
+  "failed_checks_after": [
+   "target_shown"
+  ]
+ },
+ "note": "72 development tasks; a fault is applied only to tasks where it can act, and a task where the faulty actor behaves exactly as the reference is excluded as equivalent",
+ "seconds": 154.5
+}

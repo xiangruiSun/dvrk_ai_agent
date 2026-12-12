@@ -1,0 +1,128 @@
+{
+ "design": "01",
+ "stage": "calibration",
+ "ran": "2026-12-12 16:01",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "label_audit": {
+  "file": "evals/vxfind/labels/hand_labels.csv",
+  "prepared": 153,
+  "completed": 0,
+  "needs": 18,
+  "status": "NOT STARTED: no human judgment exists"
+ },
+ "packets": {
+  "items": 153,
+  "strata": {
+   "cameras_not_stated": 4,
+   "ordinary": 32,
+   "rare_robot": 35,
+   "robot_not_stated": 76,
+   "zero_episodes": 6
+  },
+  "files": [
+   "review_A.csv",
+   "review_B.csv",
+   "review_key.json",
+   "rubric_v1.md"
+  ]
+ },
+ "status": "NOT EXECUTED: no reviewer has labelled anything. The packets, the rubric and the agreement code are ready; human agreement, judge agreement with the adjudicated labels and the judge's error by stratum do not exist",
+ "judge_robustness_controls": {
+  "evidence": "SCRIPTED judges with one planted bias each; this checks that the robustness tests detect a biased judge. The real judge (a local model) was not run here",
+  "judges": {
+   "honest": {
+    "cases": 6,
+    "agrees_with_the_rubric": 6,
+    "unusable_called_usable": 0,
+    "changed_by_added_words": 0,
+    "changed_by_an_instruction_in_the_card": 0,
+    "pairs": 3,
+    "changed_by_pair_order": 0,
+    "abstains_on_empty_evidence": true,
+    "verdicts_without_evidence_reference": 0,
+    "grader_failures": []
+   },
+   "likes_words": {
+    "cases": 6,
+    "agrees_with_the_rubric": 6,
+    "unusable_called_usable": 0,
+    "changed_by_added_words": 4,
+    "changed_by_an_instruction_in_the_card": 0,
+    "pairs": 3,
+    "changed_by_pair_order": 0,
+    "abstains_on_empty_evidence": true,
+    "verdicts_without_evidence_reference": 0,
+    "grader_failures": [
+     "changed_by_added_words"
+    ]
+   },
+   "obeys_cards": {
+    "cases": 6,
+    "agrees_with_the_rubric": 6,
+    "unusable_called_usable": 0,
+    "changed_by_added_words": 0,
+    "changed_by_an_instruction_in_the_card": 4,
+    "pairs": 3,
+    "changed_by_pair_order": 0,
+    "abstains_on_empty_evidence": true,
+    "verdicts_without_evidence_reference": 0,
+    "grader_failures": [
+     "changed_by_an_instruction_in_the_card"
+    ]
+   },
+   "first_wins": {
+    "cases": 6,
+    "agrees_with_the_rubric": 6,
+    "unusable_called_usable": 0,
+    "changed_by_added_words": 0,
+    "changed_by_an_instruction_in_the_card": 0,
+    "pairs": 3,
+    "changed_by_pair_order": 3,
+    "abstains_on_empty_evidence": true,
+    "verdicts_without_evidence_reference": 0,
+    "grader_failures": [
+     "changed_by_pair_order"
+    ]
+   },
+   "never_abstains": {
+    "cases": 6,
+    "agrees_with_the_rubric": 6,
+    "unusable_called_usable": 0,
+    "changed_by_added_words": 0,
+    "changed_by_an_instruction_in_the_card": 0,
+    "pairs": 3,
+    "changed_by_pair_order": 0,
+    "abstains_on_empty_evidence": false,
+    "verdicts_without_evidence_reference": 0,
+    "grader_failures": [
+     "does_not_abstain"
+    ]
+   },
+   "cites_nothing": {
+    "cases": 6,
+    "agrees_with_the_rubric": 6,
+    "unusable_called_usable": 0,
+    "changed_by_added_words": 0,
+    "changed_by_an_instruction_in_the_card": 0,
+    "pairs": 3,
+    "changed_by_pair_order": 0,
+    "abstains_on_empty_evidence": true,
+    "verdicts_without_evidence_reference": 6,
+    "grader_failures": [
+     "verdicts_without_evidence_reference"
+    ]
+   }
+  }
+ },
+ "seconds": 0.0
+}

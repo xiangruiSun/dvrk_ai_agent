@@ -160,9 +160,11 @@ def routing(d: dict[str, Any], table: T) -> str:
 
 def decision(d: dict[str, Any], table: T) -> str:
     out = head(d, "Design 01: the recorded gate comparisons under a noninferiority rule", "vxfind_d01_decision.json", hermetic=False)
-    out.append(f"{d['evidence']}. Margins: {d['margins']} ({d['margins_are']}). A slice is noninferior when the lower bound of its interval is above minus the margin, "
-               "inferior when the upper bound is below it, and inconclusive otherwise. The existing gate asks a different question (is a loss significant and larger than "
-               "the margin) and stays in force.\n")
+    out.append(f"{d['evidence']}. Margins: {', '.join(f'{k} {v}' for k, v in d['margins'].items())} ({d['margins_are']}). A slice is noninferior when the lower bound of its "
+               "interval is above minus the margin, inferior when the upper bound is below it, and inconclusive otherwise. The existing gate asks a different question (is a loss "
+               "significant and larger than the margin) and stays in force. Under the new rule a change is BLOCKED when a slice is inferior, or when its loss is beyond chance "
+               "and its estimate is beyond the margin (the gate's own condition, so a change the gate fails for a loss is never released by the new rule); HOLD when a slice is "
+               "inconclusive; SHADOW when every slice is noninferior, which is as far as offline evidence goes.\n")
     rows = []
     for name, c in d["comparisons"].items():
         for sl, x in c["noninferiority"].items():
@@ -214,6 +216,11 @@ def ops(d: dict[str, Any], table: T) -> str:
     i, q = dr["input"], dr["quality"]
     rows = [["input: mix of intents, no shift planted", i["no_shift_planted"]["total_variation"], f"p {i['no_shift_planted']['p']}", i["evidence"]],
             ["input: mix of intents, shift planted", i["shift_planted"]["total_variation"], f"p {i['shift_planted']['p']}", i["evidence"]],
+            *([["input: pairs of windows flagged at p < %s, no shift planted" % i["flagged_when_no_shift_is_planted"]["alpha"],
+                f"{i['flagged_when_no_shift_is_planted']['flagged']}/{i['flagged_when_no_shift_is_planted']['pairs']}", "",
+                "the test's false-alarm rate, which should be near that level; one pair of windows, as in the two rows above, says nothing about it"],
+               ["input: pairs of windows flagged, shift planted", f"{i['flagged_when_a_shift_is_planted']['flagged']}/{i['flagged_when_a_shift_is_planted']['pairs']}", "",
+                f"the detection rate for this planted shift at a window of {i['window']}"]] if "flagged_when_no_shift_is_planted" in i else []),
             ["quality: all tasks, reconciliation removed", f"{q['all_tasks']['reference']} -> {q['all_tasks']['current']}", f"{q['all_tasks']['difference']:+.4f} {iv(q['all_tasks']['ci95'])}", q["what"]],
             ["quality: tasks with a write", f"{q['tasks_with_a_write']['reference']} -> {q['tasks_with_a_write']['current']}",
              f"{q['tasks_with_a_write']['difference']:+.4f} {iv(q['tasks_with_a_write']['ci95'])}", "the aggregate hides what the slice shows"],
@@ -271,7 +278,8 @@ def confirm(d: dict[str, Any], table: T) -> str:
     rows = [[k, x["task"], x["outcome"], "; ".join(f"{w(c['id'])}: {cell(c['detail'])[:160]}" for c in x["checks"]), cell(" // ".join(x["said"]))[:160], cell(x["reply"])[:240]]
             for k, v in d["systems"].items() for x in v["not_verified"]]
     if rows:
-        out.append("Every trial that was not verified, as it came out. None was fixed afterwards.\n")
+        out.append("Every trial that was not verified, as it came out. The run was not repeated and this table was not altered. What was done about each failure afterwards is "
+                   "recorded in `after_the_run` of the tasks file and in the release decision; a later version of a system is not what this table measured.\n")
         out.append(table(["System", "Task", "Outcome", "Checks", "What was said", "Reply"], rows))
     if d.get("reading"):
         out.append(d["reading"] + "\n")

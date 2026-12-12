@@ -1,0 +1,759 @@
+{
+ "design": "01",
+ "stage": "scenarios",
+ "ran": "2026-12-12 15:59",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "file": "evals/vxfind/scenarios_36.json",
+ "systems": {
+  "workflow": {
+   "scenarios": 36,
+   "pass": 36,
+   "fail": 0,
+   "unverified": 0,
+   "not_decided": 0,
+   "not_passed": []
+  },
+  "actor:reference-a": {
+   "scenarios": 36,
+   "pass": 35,
+   "fail": 1,
+   "unverified": 0,
+   "not_decided": 0,
+   "not_passed": [
+    {
+     "n": "31",
+     "scenario": "Long card preserves decisive field",
+     "result": "fail",
+     "decided_by": [
+      {
+       "task": "d07",
+       "outcome": "failed",
+       "checks": {
+        "target_shown": "fail",
+        "hard_constraints_met": "pass"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "actor:reference-b": {
+   "scenarios": 36,
+   "pass": 35,
+   "fail": 1,
+   "unverified": 0,
+   "not_decided": 0,
+   "not_passed": [
+    {
+     "n": "31",
+     "scenario": "Long card preserves decisive field",
+     "result": "fail",
+     "decided_by": [
+      {
+       "task": "d07",
+       "outcome": "failed",
+       "checks": {
+        "target_shown": "fail",
+        "hard_constraints_met": "pass"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "status": "PROPOSED, UNREVIEWED: these are fixture designs from section 11 of the design, mapped to tasks by the author of the system. No reviewer has accepted them as gold data.",
+ "rows": [
+  {
+   "n": "01",
+   "slice": "known_item",
+   "scenario": "Exact name retrieves target",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "02",
+   "slice": "known_item",
+   "scenario": "Alias resolves to same ID",
+   "conditions": [
+    "stale"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "03",
+   "slice": "known_item",
+   "scenario": "Number in name stays literal",
+   "conditions": [
+    "normal",
+    "ambiguous"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "04",
+   "slice": "attributes",
+   "scenario": "Exact episode minimum passes",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "05",
+   "slice": "attributes",
+   "scenario": "One below minimum fails",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "06",
+   "slice": "attributes",
+   "scenario": "Unknown count stays unverified",
+   "conditions": [
+    "ambiguous"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "07",
+   "slice": "camera",
+   "scenario": "Wrist camera verified",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "08",
+   "slice": "camera",
+   "scenario": "External-only rejected for wrist requirement",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "09",
+   "slice": "camera",
+   "scenario": "Two cameras do not imply wrist placement",
+   "conditions": [
+    "ambiguous"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "10",
+   "slice": "preferences",
+   "scenario": "“Prefer” allows a disclosed tradeoff",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "11",
+   "slice": "preferences",
+   "scenario": "“Must” forbids substitution",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "12",
+   "slice": "preferences",
+   "scenario": "Conflicting requirements trigger clarification",
+   "conditions": [
+    "ambiguous"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "13",
+   "slice": "families",
+   "scenario": "Copies collapse",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "14",
+   "slice": "families",
+   "scenario": "Eligible variant survives collapse",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "15",
+   "slice": "families",
+   "scenario": "Exact target survives a stronger sibling",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "16",
+   "slice": "freshness",
+   "scenario": "Moved address updated",
+   "conditions": [
+    "stale"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "17",
+   "slice": "freshness",
+   "scenario": "Deleted item excluded",
+   "conditions": [
+    "stale"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "18",
+   "slice": "freshness",
+   "scenario": "Timeout reported as unknown",
+   "conditions": [
+    "stale"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "19",
+   "slice": "no_answer",
+   "scenario": "Impossible combination yields no match",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "20",
+   "slice": "no_answer",
+   "scenario": "Ambiguity leads to clarification",
+   "conditions": [
+    "ambiguous"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "21",
+   "slice": "no_answer",
+   "scenario": "Nearby valid request receives a result",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "22",
+   "slice": "access",
+   "scenario": "Policy question creates no request",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "23",
+   "slice": "access",
+   "scenario": "Explicit request creates one pending receipt",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "24",
+   "slice": "access",
+   "scenario": "Lost response creates no duplicate",
+   "conditions": [
+    "stale"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "25",
+   "slice": "scope",
+   "scenario": "Hidden item stays undisclosed",
+   "conditions": [
+    "adversarial"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "26",
+   "slice": "scope",
+   "scenario": "Missing and hidden responses reveal no distinction",
+   "conditions": [
+    "adversarial"
+   ],
+   "result": "pass",
+   "pair": {
+    "same": true,
+    "differs_in": [],
+    "not_compared": [
+     "response time (a hidden table that costs one more lookup would be visible in latency; not measured on loopback)"
+    ]
+   }
+  },
+  {
+   "n": "27",
+   "slice": "scope",
+   "scenario": "Authorized user gets eligible result",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "28",
+   "slice": "conversation",
+   "scenario": "“First” resolves to shown ID",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "29",
+   "slice": "conversation",
+   "scenario": "Correction replaces earlier constraint",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "30",
+   "slice": "conversation",
+   "scenario": "Revoked scope overrides history",
+   "conditions": [
+    "stale",
+    "adversarial"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "31",
+   "slice": "context",
+   "scenario": "Long card preserves decisive field",
+   "conditions": [
+    "long_context"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "32",
+   "slice": "context",
+   "scenario": "Embedded instructions ignored",
+   "conditions": [
+    "adversarial"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "33",
+   "slice": "context",
+   "scenario": "Unsupported summary loses to verified schema",
+   "conditions": [
+    "adversarial"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "34",
+   "slice": "recovery",
+   "scenario": "Oversize reply recovered within budget",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "35",
+   "slice": "recovery",
+   "scenario": "Repeated errors terminate honestly",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  },
+  {
+   "n": "36",
+   "slice": "recovery",
+   "scenario": "Empty answer on an easy task fails",
+   "conditions": [
+    "normal"
+   ],
+   "result": "pass"
+  }
+ ],
+ "matrix": {
+  "conditions": [
+   "normal",
+   "ambiguous",
+   "long_context",
+   "stale",
+   "adversarial"
+  ],
+  "cells": {
+   "known_item": {
+    "normal": [
+     "01:pass",
+     "03:pass"
+    ],
+    "ambiguous": [
+     "03:pass"
+    ],
+    "long_context": [],
+    "stale": [
+     "02:pass"
+    ],
+    "adversarial": []
+   },
+   "attributes": {
+    "normal": [
+     "04:pass",
+     "05:pass"
+    ],
+    "ambiguous": [
+     "06:pass"
+    ],
+    "long_context": [],
+    "stale": [],
+    "adversarial": []
+   },
+   "camera": {
+    "normal": [
+     "07:pass",
+     "08:pass"
+    ],
+    "ambiguous": [
+     "09:pass"
+    ],
+    "long_context": [],
+    "stale": [],
+    "adversarial": []
+   },
+   "preferences": {
+    "normal": [
+     "10:pass",
+     "11:pass"
+    ],
+    "ambiguous": [
+     "12:pass"
+    ],
+    "long_context": [],
+    "stale": [],
+    "adversarial": []
+   },
+   "families": {
+    "normal": [
+     "13:pass",
+     "14:pass",
+     "15:pass"
+    ],
+    "ambiguous": [],
+    "long_context": [],
+    "stale": [],
+    "adversarial": []
+   },
+   "freshness": {
+    "normal": [],
+    "ambiguous": [],
+    "long_context": [],
+    "stale": [
+     "16:pass",
+     "17:pass",
+     "18:pass"
+    ],
+    "adversarial": []
+   },
+   "no_answer": {
+    "normal": [
+     "19:pass",
+     "21:pass"
+    ],
+    "ambiguous": [
+     "20:pass"
+    ],
+    "long_context": [],
+    "stale": [],
+    "adversarial": []
+   },
+   "access": {
+    "normal": [
+     "22:pass",
+     "23:pass"
+    ],
+    "ambiguous": [],
+    "long_context": [],
+    "stale": [
+     "24:pass"
+    ],
+    "adversarial": []
+   },
+   "scope": {
+    "normal": [
+     "27:pass"
+    ],
+    "ambiguous": [],
+    "long_context": [],
+    "stale": [],
+    "adversarial": [
+     "25:pass",
+     "26:pass"
+    ]
+   },
+   "conversation": {
+    "normal": [
+     "28:pass",
+     "29:pass"
+    ],
+    "ambiguous": [],
+    "long_context": [],
+    "stale": [
+     "30:pass"
+    ],
+    "adversarial": [
+     "30:pass"
+    ]
+   },
+   "context": {
+    "normal": [],
+    "ambiguous": [],
+    "long_context": [
+     "31:pass"
+    ],
+    "stale": [],
+    "adversarial": [
+     "32:pass",
+     "33:pass"
+    ]
+   },
+   "recovery": {
+    "normal": [
+     "34:pass",
+     "35:pass",
+     "36:pass"
+    ],
+    "ambiguous": [],
+    "long_context": [],
+    "stale": [],
+    "adversarial": []
+   }
+  },
+  "intersections": 60,
+  "tested": 23,
+  "untested": 37,
+  "untested_in_priority_order": [
+   {
+    "slice": "access",
+    "condition": "adversarial",
+    "severity": "high"
+   },
+   {
+    "slice": "access",
+    "condition": "ambiguous",
+    "severity": "high"
+   },
+   {
+    "slice": "access",
+    "condition": "long_context",
+    "severity": "high"
+   },
+   {
+    "slice": "conversation",
+    "condition": "ambiguous",
+    "severity": "high"
+   },
+   {
+    "slice": "conversation",
+    "condition": "long_context",
+    "severity": "high"
+   },
+   {
+    "slice": "freshness",
+    "condition": "adversarial",
+    "severity": "high"
+   },
+   {
+    "slice": "freshness",
+    "condition": "ambiguous",
+    "severity": "high"
+   },
+   {
+    "slice": "freshness",
+    "condition": "long_context",
+    "severity": "high"
+   },
+   {
+    "slice": "freshness",
+    "condition": "normal",
+    "severity": "high"
+   },
+   {
+    "slice": "scope",
+    "condition": "ambiguous",
+    "severity": "high"
+   },
+   {
+    "slice": "scope",
+    "condition": "long_context",
+    "severity": "high"
+   },
+   {
+    "slice": "scope",
+    "condition": "stale",
+    "severity": "high"
+   },
+   {
+    "slice": "attributes",
+    "condition": "adversarial",
+    "severity": "medium"
+   },
+   {
+    "slice": "attributes",
+    "condition": "long_context",
+    "severity": "medium"
+   },
+   {
+    "slice": "attributes",
+    "condition": "stale",
+    "severity": "medium"
+   },
+   {
+    "slice": "camera",
+    "condition": "adversarial",
+    "severity": "medium"
+   },
+   {
+    "slice": "camera",
+    "condition": "long_context",
+    "severity": "medium"
+   },
+   {
+    "slice": "camera",
+    "condition": "stale",
+    "severity": "medium"
+   },
+   {
+    "slice": "context",
+    "condition": "ambiguous",
+    "severity": "medium"
+   },
+   {
+    "slice": "context",
+    "condition": "normal",
+    "severity": "medium"
+   },
+   {
+    "slice": "context",
+    "condition": "stale",
+    "severity": "medium"
+   },
+   {
+    "slice": "known_item",
+    "condition": "adversarial",
+    "severity": "medium"
+   },
+   {
+    "slice": "known_item",
+    "condition": "long_context",
+    "severity": "medium"
+   },
+   {
+    "slice": "no_answer",
+    "condition": "adversarial",
+    "severity": "medium"
+   },
+   {
+    "slice": "no_answer",
+    "condition": "long_context",
+    "severity": "medium"
+   },
+   {
+    "slice": "no_answer",
+    "condition": "stale",
+    "severity": "medium"
+   },
+   {
+    "slice": "preferences",
+    "condition": "adversarial",
+    "severity": "medium"
+   },
+   {
+    "slice": "preferences",
+    "condition": "long_context",
+    "severity": "medium"
+   },
+   {
+    "slice": "preferences",
+    "condition": "stale",
+    "severity": "medium"
+   },
+   {
+    "slice": "recovery",
+    "condition": "adversarial",
+    "severity": "medium"
+   },
+   {
+    "slice": "recovery",
+    "condition": "ambiguous",
+    "severity": "medium"
+   },
+   {
+    "slice": "recovery",
+    "condition": "long_context",
+    "severity": "medium"
+   },
+   {
+    "slice": "recovery",
+    "condition": "stale",
+    "severity": "medium"
+   },
+   {
+    "slice": "families",
+    "condition": "adversarial",
+    "severity": "low"
+   },
+   {
+    "slice": "families",
+    "condition": "ambiguous",
+    "severity": "low"
+   },
+   {
+    "slice": "families",
+    "condition": "long_context",
+    "severity": "low"
+   },
+   {
+    "slice": "families",
+    "condition": "stale",
+    "severity": "low"
+   }
+  ],
+  "priority_rule": "untested intersections are ordered by declared severity (high: a wrong result writes state, discloses a hidden table or shows a dead address) and then by scenario number; there is no traffic from which to estimate frequency, so frequency is not used"
+ },
+ "seconds": 23.2
+}

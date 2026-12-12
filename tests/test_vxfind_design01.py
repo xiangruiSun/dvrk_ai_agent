@@ -216,6 +216,20 @@ def test_input_drift_is_seen_when_planted_and_not_otherwise():
     assert O.mix_shift(a, ["requirements"] * 30 + ["access_request"] * 70)["p"] < 0.01
 
 
+def test_the_drift_test_is_calibrated_before_it_is_believed():
+    """One pair of same-source windows can come out below 0.05; the rate over many pairs is the claim."""
+    labels = ["requirements"] * 5 + ["known_item"] * 3 + ["access_request"] * 2
+
+    def same(r):
+        return [r.choice(labels) for _ in range(150)]
+
+    def moved(r):
+        return [r.choice(labels) if r.random() < 0.5 else "access_request" for _ in range(150)]
+    quiet = O.shift_test_rates(same, same, pairs=120, permutations=200)
+    loud = O.shift_test_rates(same, moved, pairs=40, permutations=200)
+    assert quiet["rate"] <= 0.12 and loud["rate"] >= 0.9
+
+
 def test_frozen_evidence_gets_the_same_verdicts_and_a_changed_grader_is_seen(world, tasks, monkeypatch):
     frozen = O.freeze([run_trial(world, tasks[t], s) for t, s in (("d01", "workflow"), ("a01", "actor:double_write"), ("f07", "workflow"))], tasks)
     frozen = json.loads(json.dumps(frozen, default=str))

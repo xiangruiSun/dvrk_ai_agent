@@ -45,11 +45,11 @@ def memo_stage() -> dict[str, Any]:
         sel = r["paired_against_serving"]["selective"]
         slices = {m: {**D.noninferiority(d["difference"], d["ci95"], 0.05), "needs": d.get("units")} for m, d in sel.items()}
         real = r["interpretation_on_the_committed_real_needs"]
-        routes_b = (real.get("routes") or {}).get("B") or {}
+        routes_b = (real.get("B") or {}).get("routes") or {}
         exposed = routes_b.get("filtered")
         holds = ["the comparison was run in a FABRICATED catalog with a STAND-IN search and labels BY CONSTRUCTION (vxfind_d01_routing.json). "
                  "The selective route has not searched the real catalog: NOT EXECUTED, it needs the index",
-                 f"{exposed} of {sum(routes_b.values())} real known-item needs (set B) would be given a hard filter by router r1; what that does to them is unmeasured. "
+                 f"{exposed} of {sum(routes_b.values())} real known-item needs (set B) would be given a hard filter by router {r['versions']['router']}; what that does to them is unmeasured. "
                  "The model-read hard filter lost 0.14 MRR on set B on the real catalog (vxfind_d01_decision.json)" if exposed is not None else
                  "the router's routes on the real set B were not read",
                  label_hold] + [m for m in missing if "routing" in m]
@@ -58,7 +58,7 @@ def memo_stage() -> dict[str, Any]:
         gains = {m: d["difference"] for m, d in sel.items() if d["difference"] is not None}
         best, worst = max(gains, key=gains.get), min(gains, key=gains.get)
         out["decisions"]["selective_routing"] = {
-            "title": "Selective routing (router r1) in place of the serving configuration", "baseline": "serving configuration (no filter)", "candidate": "selective routing, router r1",
+            "title": f"Selective routing (router {r['versions']['router']}) in place of the serving configuration", "baseline": "serving configuration (no filter)", "candidate": f"selective routing, router {r['versions']['router']}",
             "primary": {"slice": "HA fit@10", "absolute_delta": sel["HA fit@10"]["difference"], "ci95": sel["HA fit@10"]["ci95"], "needs": sel["HA fit@10"].get("units"),
                         "clusters": sel["HA fit@10"].get("clusters")},
             "strongest_gain": {"slice": best, "delta": gains[best], "ci95": sel[best]["ci95"]}, "worst_protected_slice": {"slice": worst, "delta": gains[worst], "ci95": sel[worst]["ci95"]},

@@ -213,7 +213,7 @@ def routing_stage(world: W.World) -> dict[str, Any]:
     return {"needs": len(needs), "labels": "BY CONSTRUCTION (each need is generated from a template that fixes what is mandatory and which table is meant); not human labels",
             "cohorts": {c: sum(n["cohort"] == c for n in needs) for c in cohorts}, "clusters": len({n["cluster"] for n in needs}),
             "policies": {"serving": "the serving configuration: no filter", "universal": "every stated number becomes a hard filter (DECLARED STAND-IN for the model-read filter)",
-                         "selective": "router r1: a hard filter only for requirements worded as mandatory, never on a known-item need",
+                         "selective": f"router {ROUTER_VERSION}: a hard filter only for requirements worded as mandatory, never on a known-item need",
                          "oracle": "the plan the labels imply: the ceiling for any reading of the need"},
             "means": m["means"], "where_the_loss_happens": m["stages"], "paired_against_serving": R.compare(needs, m["per_need"]),
             "interpretation": gold, "hard_filter_confusion": conf,
@@ -260,9 +260,17 @@ def ops_stage(world: W.World) -> dict[str, Any]:
     ref_window = [rng.choice(tasks).intent for _ in range(400)]
     same_window = [rng.choice(tasks).intent for _ in range(400)]
     shifted = [(rng.choice(faulty) if rng.random() < 0.5 else rng.choice(tasks)).intent for _ in range(400)]
+    def plain_window(r: random.Random) -> list[str]:
+        return [r.choice(tasks).intent for _ in range(400)]
+
+    def shifted_window(r: random.Random) -> list[str]:
+        return [(r.choice(faulty) if r.random() < 0.5 else r.choice(tasks)).intent for _ in range(400)]
     frozen = json.loads(O.FROZEN.read_text()) if O.FROZEN.exists() else None
     drift: dict[str, Any] = {"input": {"evidence": "SIMULATED windows drawn from the development tasks; there is no traffic",
-                                       "no_shift_planted": O.mix_shift(ref_window, same_window), "shift_planted": O.mix_shift(ref_window, shifted)},
+                                       "no_shift_planted": O.mix_shift(ref_window, same_window), "shift_planted": O.mix_shift(ref_window, shifted),
+                                       "window": 400,
+                                       "flagged_when_no_shift_is_planted": O.shift_test_rates(plain_window, plain_window),
+                                       "flagged_when_a_shift_is_planted": O.shift_test_rates(plain_window, shifted_window)},
                              "quality": {"what": "the same tasks under the workflow and under the workflow without write reconciliation (a planted regression)",
                                          "all_tasks": O.rate_shift([t["outcome"] == "verified" for t in wf], [t["outcome"] == "verified" for t in bad]),
                                          "tasks_with_a_write": O.rate_shift([t["outcome"] == "verified" for t in wf if "write" in T_[t["task"]].tags],

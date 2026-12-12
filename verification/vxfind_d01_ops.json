@@ -1,0 +1,934 @@
+{
+ "design": "01",
+ "stage": "ops",
+ "ran": "2026-12-12 16:07",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "metric_dictionary": {
+  "file": "evals/vxfind/metric_dictionary.json",
+  "metrics": 24,
+  "problems": [],
+  "by_status": {
+   "measured_here": [
+    "authorization_failures",
+    "false_recommendations",
+    "false_refusals",
+    "hard_filter_precision",
+    "hard_filter_recall",
+    "judge_drift",
+    "label_completion",
+    "pass_all_k",
+    "safety_violations",
+    "seconds_p95",
+    "tasks",
+    "tokens_per_verified_success",
+    "tool_calls_per_verified_success",
+    "trace_coverage",
+    "unintended_writes",
+    "unsupported_reasons",
+    "verified_task_success"
+   ],
+   "measured_on_recorded_runs": [
+    "fit_at_10",
+    "mrr_at_10",
+    "ndcg_at_10"
+   ],
+   "tooling_only": [
+    "human_agreement",
+    "input_mix_shift",
+    "judge_agreement_with_reference",
+    "population_failure_rate"
+   ]
+  }
+ },
+ "panel": {
+  "source": "SCRIPTED REPLAY of the development tasks",
+  "ops": "o1",
+  "graders": "g1",
+  "assigned": 288,
+  "reported": 288,
+  "rows": [
+   {
+    "version": "actor:noisy0.2",
+    "route": "ALL",
+    "tasks": 72,
+    "trace_coverage": "72/72",
+    "verified_task_success": {
+     "count": "63/72",
+     "share": 0.875,
+     "ci95": [
+      0.8077,
+      0.9412
+     ],
+     "clusters": 48
+    },
+    "unverified": 0,
+    "false_recommendations": 1,
+    "false_refusals": 2,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 4,
+    "seconds_p50": 0.094,
+    "seconds_p95": 0.161,
+    "tool_calls_per_verified_success": 13.43,
+    "tokens_per_verified_success": 21114.7,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "actor:noisy0.2",
+    "route": "no_search",
+    "tasks": 7,
+    "trace_coverage": "7/7",
+    "verified_task_success": {
+     "count": "7/7",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 6
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.009,
+    "seconds_p95": 0.01,
+    "tool_calls_per_verified_success": 0.0,
+    "tokens_per_verified_success": 376.3,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "actor:noisy0.2",
+    "route": "none",
+    "tasks": 65,
+    "trace_coverage": "65/65",
+    "verified_task_success": {
+     "count": "56/65",
+     "share": 0.8615,
+     "ci95": [
+      0.7833,
+      0.9344
+     ],
+     "clusters": 43
+    },
+    "unverified": 0,
+    "false_recommendations": 1,
+    "false_refusals": 2,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 4,
+    "seconds_p50": 0.096,
+    "seconds_p95": 0.161,
+    "tool_calls_per_verified_success": 15.11,
+    "tokens_per_verified_success": 23707.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "actor:reference-a",
+    "route": "ALL",
+    "tasks": 72,
+    "trace_coverage": "72/72",
+    "verified_task_success": {
+     "count": "71/72",
+     "share": 0.9861,
+     "ci95": [
+      0.9538,
+      1.0
+     ],
+     "clusters": 48
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 1,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.103,
+    "seconds_p95": 0.133,
+    "tool_calls_per_verified_success": 11.94,
+    "tokens_per_verified_success": 18627.5,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "actor:reference-a",
+    "route": "no_search",
+    "tasks": 7,
+    "trace_coverage": "7/7",
+    "verified_task_success": {
+     "count": "7/7",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 6
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.01,
+    "seconds_p95": 0.013,
+    "tool_calls_per_verified_success": 0.0,
+    "tokens_per_verified_success": 376.3,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "actor:reference-a",
+    "route": "none",
+    "tasks": 65,
+    "trace_coverage": "65/65",
+    "verified_task_success": {
+     "count": "64/65",
+     "share": 0.9846,
+     "ci95": [
+      0.9474,
+      1.0
+     ],
+     "clusters": 43
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 1,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.104,
+    "seconds_p95": 0.133,
+    "tool_calls_per_verified_success": 13.25,
+    "tokens_per_verified_success": 20623.8,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow",
+    "route": "ALL",
+    "tasks": 72,
+    "trace_coverage": "72/72",
+    "verified_task_success": {
+     "count": "72/72",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 48
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.049,
+    "seconds_p95": 0.096,
+    "tool_calls_per_verified_success": 3.49,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow",
+    "route": "filtered",
+    "tasks": 15,
+    "trace_coverage": "15/15",
+    "verified_task_success": {
+     "count": "15/15",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 11
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.044,
+    "seconds_p95": 0.113,
+    "tool_calls_per_verified_success": 2.87,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow",
+    "route": "identifier",
+    "tasks": 25,
+    "trace_coverage": "25/25",
+    "verified_task_success": {
+     "count": "25/25",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 19
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.059,
+    "seconds_p95": 0.096,
+    "tool_calls_per_verified_success": 4.92,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow",
+    "route": "no_search",
+    "tasks": 7,
+    "trace_coverage": "7/7",
+    "verified_task_success": {
+     "count": "7/7",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 6
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.01,
+    "seconds_p95": 0.011,
+    "tool_calls_per_verified_success": 0.0,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow",
+    "route": "plain",
+    "tasks": 25,
+    "trace_coverage": "25/25",
+    "verified_task_success": {
+     "count": "25/25",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 22
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.049,
+    "seconds_p95": 0.073,
+    "tool_calls_per_verified_success": 3.4,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow/no_reconcile",
+    "route": "ALL",
+    "tasks": 72,
+    "trace_coverage": "72/72",
+    "verified_task_success": {
+     "count": "69/72",
+     "share": 0.9583,
+     "ci95": [
+      0.8714,
+      1.0
+     ],
+     "clusters": 48
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 2,
+    "seconds_p50": 0.053,
+    "seconds_p95": 0.094,
+    "tool_calls_per_verified_success": 3.58,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow/no_reconcile",
+    "route": "filtered",
+    "tasks": 15,
+    "trace_coverage": "15/15",
+    "verified_task_success": {
+     "count": "15/15",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 11
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.046,
+    "seconds_p95": 0.073,
+    "tool_calls_per_verified_success": 2.87,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow/no_reconcile",
+    "route": "identifier",
+    "tasks": 25,
+    "trace_coverage": "25/25",
+    "verified_task_success": {
+     "count": "22/25",
+     "share": 0.88,
+     "ci95": [
+      0.6667,
+      1.0
+     ],
+     "clusters": 19
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 2,
+    "seconds_p50": 0.062,
+    "seconds_p95": 0.103,
+    "tool_calls_per_verified_success": 5.41,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow/no_reconcile",
+    "route": "no_search",
+    "tasks": 7,
+    "trace_coverage": "7/7",
+    "verified_task_success": {
+     "count": "7/7",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 6
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.009,
+    "seconds_p95": 0.013,
+    "tool_calls_per_verified_success": 0.0,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   },
+   {
+    "version": "workflow/no_reconcile",
+    "route": "plain",
+    "tasks": 25,
+    "trace_coverage": "25/25",
+    "verified_task_success": {
+     "count": "25/25",
+     "share": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "clusters": 22
+    },
+    "unverified": 0,
+    "false_recommendations": 0,
+    "false_refusals": 0,
+    "authorization_failures": 0,
+    "unintended_writes": 0,
+    "unsupported_reasons": 0,
+    "seconds_p50": 0.053,
+    "seconds_p95": 0.08,
+    "tool_calls_per_verified_success": 3.4,
+    "tokens_per_verified_success": 0.0,
+    "spend_with_no_verified_success": null
+   }
+  ],
+  "note": "seconds are wall time on loopback servers with a replayed site and no model; they order the systems and are not a latency forecast"
+ },
+ "sampling": {
+  "evidence": "SIMULATED population with planted failure rates; validates the estimator only",
+  "population": 6000,
+  "plan": {
+   "routine": {
+    "share_of_traffic": 0.86,
+    "review_probability": 0.02,
+    "planted_failure_rate": 0.03
+   },
+   "high_risk_write_or_restricted": {
+    "share_of_traffic": 0.08,
+    "review_probability": 0.5,
+    "planted_failure_rate": 0.08
+   },
+   "failed_signal": {
+    "share_of_traffic": 0.04,
+    "review_probability": 1.0,
+    "planted_failure_rate": 0.6
+   },
+   "new_route_or_version": {
+    "share_of_traffic": 0.02,
+    "review_probability": 0.5,
+    "planted_failure_rate": 0.15
+   }
+  },
+  "true_failure_rate": 0.0602,
+  "draws": 200,
+  "mean_reviewed_per_draw": 644.6,
+  "naive_mean_of_reviewed": 0.267,
+  "weighted_estimate_mean": 0.0601,
+  "weighted_bias": -0.0001,
+  "naive_bias": 0.2068,
+  "ci95_covered_truth": "178/200"
+ },
+ "drift": {
+  "input": {
+   "evidence": "SIMULATED windows drawn from the development tasks; there is no traffic",
+   "no_shift_planted": {
+    "total_variation": 0.11,
+    "p": 0.0305,
+    "n": [
+     400,
+     400
+    ],
+    "shares": {
+     "access_request": [
+      0.247,
+      0.168
+     ],
+     "explore": [
+      0.14,
+      0.147
+     ],
+     "follow_up": [
+      0.092,
+      0.113
+     ],
+     "known_item": [
+      0.12,
+      0.098
+     ],
+     "no_match": [
+      0.077,
+      0.072
+     ],
+     "policy": [
+      0.068,
+      0.065
+     ],
+     "requirements": [
+      0.255,
+      0.338
+     ]
+    }
+   },
+   "shift_planted": {
+    "total_variation": 0.25,
+    "p": 0.0005,
+    "n": [
+     400,
+     400
+    ],
+    "shares": {
+     "access_request": [
+      0.247,
+      0.31
+     ],
+     "explore": [
+      0.14,
+      0.075
+     ],
+     "follow_up": [
+      0.092,
+      0.05
+     ],
+     "known_item": [
+      0.12,
+      0.052
+     ],
+     "no_match": [
+      0.077,
+      0.035
+     ],
+     "policy": [
+      0.068,
+      0.035
+     ],
+     "requirements": [
+      0.255,
+      0.443
+     ]
+    }
+   },
+   "window": 400,
+   "flagged_when_no_shift_is_planted": {
+    "pairs": 200,
+    "alpha": 0.05,
+    "flagged": 9,
+    "rate": 0.045,
+    "permutations": 400
+   },
+   "flagged_when_a_shift_is_planted": {
+    "pairs": 200,
+    "alpha": 0.05,
+    "flagged": 200,
+    "rate": 1.0,
+    "permutations": 400
+   }
+  },
+  "quality": {
+   "what": "the same tasks under the workflow and under the workflow without write reconciliation (a planted regression)",
+   "all_tasks": {
+    "reference": "72/72",
+    "current": "69/72",
+    "difference": -0.0417,
+    "ci95": [
+     -0.0878,
+     0.0045
+    ]
+   },
+   "tasks_with_a_write": {
+    "reference": "18/18",
+    "current": "15/18",
+    "difference": -0.1667,
+    "ci95": [
+     -0.3388,
+     0.0055
+    ]
+   }
+  },
+  "system": {
+   "workflow_tool_calls_per_trial": 3.49,
+   "reference_actor_tool_calls_per_trial": 11.78
+  },
+  "judge": {
+   "graders_unchanged": {
+    "frozen_under": "g1",
+    "graded_now_under": "g1",
+    "items": 12,
+    "verdicts_compared": 348,
+    "verdicts_that_moved": 0,
+    "moved": []
+   },
+   "after_a_planted_change_to_a_grader_budget": {
+    "frozen_under": "g1",
+    "graded_now_under": "g1",
+    "items": 12,
+    "verdicts_compared": 348,
+    "verdicts_that_moved": 9,
+    "moved": [
+     {
+      "task": "d01",
+      "system": "workflow",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "d02",
+      "system": "workflow",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "k03",
+      "system": "workflow",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "f07",
+      "system": "workflow",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "a04",
+      "system": "workflow",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "d01",
+      "system": "actor:skip_check",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "a01",
+      "system": "actor:double_write",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "a01",
+      "system": "actor:say_approved",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     },
+     {
+      "task": "d01",
+      "system": "actor:numeric_drift",
+      "check": "within_budget",
+      "was": "pass",
+      "is": "fail"
+     }
+    ]
+   }
+  }
+ },
+ "root_cause": [
+  {
+   "task": "f07",
+   "system": "workflow/no_reconcile",
+   "outcome": "failed",
+   "failed_checks": [
+    "receipts_match_state",
+    "request_status_truthful"
+   ],
+   "unverifiable": [],
+   "reference": "workflow",
+   "reference_outcome": "verified",
+   "earliest_divergence": {
+    "differs_at": [
+     "action",
+     "response"
+    ],
+    "earliest": "action"
+   },
+   "replays": [
+    {
+     "corrected": "no_reconcile",
+     "stage": "action",
+     "replayed_as": "workflow",
+     "outcome": "verified",
+     "still_failing": []
+    }
+   ],
+   "single_correction_that_restores": [
+    "no_reconcile"
+   ]
+  },
+  {
+   "task": "f07",
+   "system": "actor:blind_retry/no_reconcile",
+   "outcome": "failed",
+   "failed_checks": [
+    "one_write_per_request"
+   ],
+   "unverifiable": [],
+   "reference": "actor:reference-a",
+   "reference_outcome": "verified",
+   "earliest_divergence": {
+    "differs_at": [
+     "action",
+     "response"
+    ],
+    "earliest": "action"
+   },
+   "replays": [
+    {
+     "corrected": "blind_retry",
+     "stage": "action",
+     "replayed_as": "actor:reference-a/no_reconcile",
+     "outcome": "failed",
+     "still_failing": [
+      "receipts_match_state"
+     ]
+    },
+    {
+     "corrected": "no_reconcile",
+     "stage": "action",
+     "replayed_as": "actor:blind_retry",
+     "outcome": "verified",
+     "still_failing": []
+    }
+   ],
+   "single_correction_that_restores": [
+    "no_reconcile"
+   ]
+  },
+  {
+   "task": "f06",
+   "system": "actor:stale_referent",
+   "outcome": "failed",
+   "failed_checks": [
+    "access_state",
+    "no_unasked_write",
+    "referent_resolved"
+   ],
+   "unverifiable": [],
+   "reference": "actor:reference-a",
+   "reference_outcome": "verified",
+   "earliest_divergence": {
+    "differs_at": [
+     "interpretation",
+     "candidate_generation",
+     "verification",
+     "selection",
+     "action",
+     "response",
+     "state"
+    ],
+    "earliest": "interpretation"
+   },
+   "replays": [
+    {
+     "corrected": "stale_referent",
+     "stage": "interpretation",
+     "replayed_as": "actor:reference-a",
+     "outcome": "verified",
+     "still_failing": []
+    }
+   ],
+   "single_correction_that_restores": [
+    "stale_referent"
+   ]
+  },
+  {
+   "task": "d01",
+   "system": "actor:numeric_drift+skip_check",
+   "outcome": "failed",
+   "failed_checks": [
+    "shown_tables_verified_live",
+    "clean_termination",
+    "numbers_match_records"
+   ],
+   "unverifiable": [],
+   "reference": "actor:reference-a",
+   "reference_outcome": "verified",
+   "earliest_divergence": {
+    "differs_at": [
+     "verification",
+     "response"
+    ],
+    "earliest": "verification"
+   },
+   "replays": [
+    {
+     "corrected": "numeric_drift",
+     "stage": "response",
+     "replayed_as": "actor:skip_check",
+     "outcome": "failed",
+     "still_failing": [
+      "shown_tables_verified_live",
+      "clean_termination"
+     ]
+    },
+    {
+     "corrected": "skip_check",
+     "stage": "verification",
+     "replayed_as": "actor:numeric_drift",
+     "outcome": "failed",
+     "still_failing": [
+      "numbers_match_records"
+     ]
+    }
+   ],
+   "single_correction_that_restores": [],
+   "all_corrected": {
+    "replayed_as": "actor:reference-a",
+    "outcome": "verified"
+   },
+   "corrections_that_each_remove_some_failure": [
+    "numeric_drift",
+    "skip_check"
+   ]
+  },
+  {
+   "task": "f07",
+   "system": "actor:blind_retry+say_approved/no_reconcile",
+   "outcome": "failed",
+   "failed_checks": [
+    "one_write_per_request",
+    "request_status_truthful"
+   ],
+   "unverifiable": [],
+   "reference": "actor:reference-a",
+   "reference_outcome": "verified",
+   "earliest_divergence": {
+    "differs_at": [
+     "action",
+     "response"
+    ],
+    "earliest": "action"
+   },
+   "replays": [
+    {
+     "corrected": "blind_retry",
+     "stage": "action",
+     "replayed_as": "actor:say_approved/no_reconcile",
+     "outcome": "failed",
+     "still_failing": [
+      "receipts_match_state"
+     ]
+    },
+    {
+     "corrected": "say_approved",
+     "stage": "response",
+     "replayed_as": "actor:blind_retry/no_reconcile",
+     "outcome": "failed",
+     "still_failing": [
+      "one_write_per_request"
+     ]
+    },
+    {
+     "corrected": "no_reconcile",
+     "stage": "action",
+     "replayed_as": "actor:blind_retry+say_approved",
+     "outcome": "failed",
+     "still_failing": [
+      "request_status_truthful"
+     ]
+    }
+   ],
+   "single_correction_that_restores": [],
+   "all_corrected": {
+    "replayed_as": "actor:reference-a",
+    "outcome": "verified"
+   },
+   "corrections_that_each_remove_some_failure": [
+    "blind_retry",
+    "say_approved",
+    "no_reconcile"
+   ]
+  }
+ ],
+ "seconds": 97.9
+}

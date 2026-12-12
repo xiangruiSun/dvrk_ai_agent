@@ -6,7 +6,7 @@
                 model (A fit@10 +0.283, B MRR@10 -0.141). Here a RULE stands in for the model:
                 it filters on everything `router.interpret` extracts, whatever its strength,
                 and reads a number in a name as a count. DECLARED STAND-IN.
-    selective   router r1: only explicit, mandatory bounds filter; identifiers are searched as
+    selective   the router: only explicit, mandatory bounds filter; identifiers are searched as
                 written; preferences boost
     oracle      the route a correct reading would take, from gold labels. Its gap to
                 `selective` is what better intent recognition could still buy under these
@@ -231,7 +231,7 @@ def compare(needs: list[dict[str, Any]], per: dict[str, Any], base: str = "servi
 # ---------------------------------------------------------------------------- stage 1: the reading itself
 
 def interpretation_on_gold(needs: list[dict[str, Any]]) -> dict[str, Any]:
-    """Router r1 against labels by construction: which hard filters it sets that it should not
+    """The router against labels by construction: which hard filters it sets that it should not
     (a false hard filter can remove the only relevant table), which requirements it drops."""
     tp = fp = fn = tn = wrong_value = 0
     intent_ok = clar_tp = clar_fp = clar_fn = 0
@@ -279,7 +279,7 @@ def interpretation_on_gold(needs: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def interpretation_on_committed_queries() -> dict[str, Any]:
-    """Router r1 on the 230 REAL needs committed in evals/vxfind/queries. Deterministic, no index,
+    """The router on the 230 REAL needs committed in evals/vxfind/queries. Deterministic, no index,
     no model. For A the generator's own specification is the reference for each field. For B, C
     and D there is no reference for constraint strength: only the route counts are facts."""
     out: dict[str, Any] = {"router": ROUTER_VERSION, "what": "REAL committed needs; the reading only. What a route does to the ranking needs the index, which is not here."}

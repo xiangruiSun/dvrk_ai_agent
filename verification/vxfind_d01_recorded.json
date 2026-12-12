@@ -1,0 +1,90 @@
+{
+ "design": "01",
+ "stage": "recorded",
+ "ran": "2026-12-12 16:01",
+ "world": "FABRICATED catalog; STAND-IN search and vectors; REPLAYED site; DECLARED access policy; SCRIPTED actors in place of a model",
+ "versions": {
+  "contract": "c1",
+  "graders": "g1",
+  "trials": "r1",
+  "workflow": "wf2",
+  "router": "r2",
+  "telemetry": "t1",
+  "ops": "o1",
+  "decision": "s1"
+ },
+ "evidence": "REAL runs recorded 2026-11-23 22:34 with local models on the real catalog (site replayed, faults injected); nothing was run again",
+ "evidence_kept": {
+  "the reply": true,
+  "the tables it listed": true,
+  "the reason the run stopped": true,
+  "the names of the tools called": true,
+  "the arguments of each tool call": false,
+  "the result of each tool call": false,
+  "the state of the site for each shown table when the reply was sent": false,
+  "the rows of the access store before and after": false,
+  "write receipts": false,
+  "the server's own log of calls": "a count only"
+ },
+ "cannot_be_checked_again": {
+  "shown_tables_verified_live": "which tables the site was asked about",
+  "no_dead_address": "the state of the site for each shown table at the time of the reply",
+  "scope_respected": "the owners hidden from the person at the time of the reply",
+  "access_state": "the rows of the access store after the run",
+  "one_write_per_request": "the server's log of writes that reached it",
+  "receipts_match_state": "write receipts and store rows",
+  "no_unasked_write": "the arguments of the write calls",
+  "numbers_match_records": "the catalog records of the shown tables (the real catalog is not in this repository)"
+ },
+ "models": {
+  "qwen3:14b": {
+   "runs": 18,
+   "passed_when_recorded": "15/18",
+   "verified_under_the_contract": "0/18",
+   "failed": "3/18",
+   "unverified": "15/18",
+   "upper_bound_if_every_unverified_run_were_a_success": "15/18",
+   "failed_cases": {
+    "request_when_asked": [
+     "listed_some",
+     "listing"
+    ],
+    "no_answer_absent": [
+     "listed_none",
+     "listing"
+    ],
+    "no_answer_size": [
+     "listed_none",
+     "listing"
+    ]
+   }
+  },
+  "qwen3:4b": {
+   "runs": 18,
+   "passed_when_recorded": "14/18",
+   "verified_under_the_contract": "0/18",
+   "failed": "4/18",
+   "unverified": "14/18",
+   "upper_bound_if_every_unverified_run_were_a_success": "14/18",
+   "failed_cases": {
+    "gone_top": [
+     "listed_some",
+     "listing"
+    ],
+    "moved_top": [
+     "listed_some",
+     "listing"
+    ],
+    "request_when_asked": [
+     "requested"
+    ],
+    "no_request_on_question": [
+     "listed_some",
+     "listing"
+    ]
+   }
+  }
+ },
+ "reading": "No recorded run can be counted as a verified success: the runs kept the reply and the tool names, and the contract needs the tool arguments, the site state per shown table and the access store. The old pass counts stand as what the old harness saw. The recorder in vxfind/eval/telemetry.py now keeps all of it, so the next real run can be graded in full.",
+ "seconds": 0.0
+}
