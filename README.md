@@ -34,7 +34,7 @@ design it.
 | | Scope | Files |
 |---|---|---|
 | System | A senior engineer leading four to five engineers | [`requirements/system/`](requirements/system/): S1 sources and the catalog record, S2 write path (Spark, embeddings, index versions, incremental sync), S3 read path (BM25 + kNN, rank fusion, family collapse, rerank, select), S4 MCP servers, S5 agent and fixed pipeline, S6 serving, capacity and roll-out |
-| Evaluation | One intern (new graduate), six months, from zero to one | [`requirements/eval/`](requirements/eval/): E00 the plan, E01 failure analysis before metrics, E02 query sets with four sources of truth, E03 metrics and statistics, E04 pooling and the judge, E05 judge calibration and hand labels, E06 retrieval experiments and the selection rule, E07 model stages, reasons and abstention, E08 freshness and the live check, E09 access and leak tests, E10 agent trajectories, E11 evaluating the evaluation, E12 feedback loop and release gate |
+| Evaluation | One intern (new graduate), six months, from zero to one | [`requirements/eval/`](requirements/eval/): E00 the plan, E01 failure analysis before metrics, E02 query sets with four sources of truth, E03 metrics and statistics, E04 pooling and the judge, E05 judge calibration and hand labels, E06 retrieval experiments and the selection rule, E07 model stages, reasons and abstention, E08 freshness and the live check, E09 access and leak tests, E10 agent trajectories, E11 evaluating the evaluation, E12 feedback loop and release gate, E13 evaluation design 01 as built |
 
 Each file states its requirements, step-by-step implementation instructions, deliverables,
 acceptance criteria and pitfalls, and begins with an "As built" block saying what was built here,
@@ -88,6 +88,66 @@ Every figure is in [`verification/REPORT.md`](verification/REPORT.md), Part 1, g
 - **No human labels exist yet.** The sheet is prepared (`evals/vxfind/labels/hand_labels.csv`) and
   the report says "filled by a person: 0" until someone fills it.
 
+## Evaluation design 01: from ranked lists to verified tasks
+
+The benchmark above scores ranked lists. It cannot say whether a person got a usable, live,
+permitted table and whether the right request, and only that request, was filed. A second design
+([`requirements/eval/design_01_guideline.md`](requirements/eval/design_01_guideline.md)) asks for
+that, and [`requirements/eval/E13_design_01_as_built.txt`](requirements/eval/E13_design_01_as_built.txt)
+maps each of its sections to code, command, evidence and status. Figures are in
+[`verification/REPORT.md`](verification/REPORT.md), Part 1b, and the decision in
+[`verification/vxfind_d01_release_memo.md`](verification/vxfind_d01_release_memo.md).
+
+**What it was measured on.** The machine this part was built on had no search server, no model and
+no access to the hosting site. It was therefore run in a hermetic world: a FABRICATED catalog, a
+STAND-IN search, a REPLAYED site, a DECLARED access policy, and SCRIPTED actors where a model would
+act, around the real engine code, the real MCP servers and the real agent loop. That is evidence
+about the evaluation and about the deterministic parts of the product. It is not evidence about
+retrieval on the real catalog or about a model, and everything that needs those is listed as NOT
+EXECUTED with the command that would run it.
+
+| Part | What it is | Code |
+|---|---|---|
+| Task contract | Seven intents; a task is a set of conditions on the final state, the path and the reply; an unverifiable trial counts against verified task success | `vxfind/eval/contract.py`, `evals/vxfind/tasks_d01.json` |
+| Graders | Outcome, trajectory and response; three-valued; written apart from the product's own checks | `vxfind/eval/graders.py` |
+| Evidence | A recorder between the agent and its tools: every call, every transport attempt, the site state per shown table, the access store per turn; a run manifest; spans | `vxfind/eval/telemetry.py` |
+| A fixed workflow | The baseline an agent has to beat: requirements, displayed tables and request state kept apart; a write is reconciled before a retry | `vxfind/workflow.py` |
+| Selective routing | A hard filter only for requirements worded as mandatory, never on a known-item need | `vxfind/search/router.py` |
+| Trials | Reset, run, grade; five resets, pass@k and pass^k; scripted actors with one planted fault each | `vxfind/eval/trials.py`, `actors.py` |
+| Testing the evaluation | Planted faults, valid alternatives, truncated evidence, degraded ranking | `vxfind/eval/mutation.py` |
+| Routing experiment | Four policies on the same needs, five stages measured apart | `vxfind/eval/routing.py` |
+| Decision | Cluster bootstrap, noninferiority with three outcomes, Holm, BLOCK / HOLD / SHADOW / PROMOTE SELECTIVELY | `vxfind/eval/decision.py` |
+| Calibration | Blinded packets for two reviewers, agreement, judge robustness | `vxfind/eval/calibration.py`, `evals/vxfind/labels/` |
+| Operations | Metric dictionary, panel, weighted sampling, four kinds of drift, root cause by corrected replay, the 36 proposed scenarios | `vxfind/eval/ops.py`, `scenarios.py` |
+| Archived console | A scorecard for the dVRK console tasks against references outside the code under test | `vxagent/evals/archive_scorecard.py` |
+
+What it found, in words:
+
+- **Tasks written by the author of a system measure what the author thought of.** The workflow was
+  verified on every development task. On 26 confirmatory tasks, written after it was frozen and run
+  once, 20 were verified, and one failure filed a request nobody asked for: a question about what
+  happens after asking for access was read as asking. The result is kept as it came out and that
+  version is BLOCKED by the memo. Three failures were then fixed and moved to the development set,
+  three are open, and the fixed version has no confirmatory evidence.
+- **None of the 36 recorded real agent runs can be counted as a verified success.** They kept the
+  reply and the tool names. The contract needs the tool arguments, the site state per shown table
+  and the access store. The recorder now keeps them.
+- **The graders found product defects while being built.** A tool-result trimmer dropped zeros, so
+  a table with 0 episodes reached the model looking like a table with an unknown count. A request
+  for "the first one" was treated as a new search and filed for a different table. Both are fixed.
+- **Mutation testing found grader defects.** A disclosure check matched the table's own name; a
+  bound read as half was invisible when the final list happened to comply. Both are fixed, and the
+  report lists what each planted fault is caught by.
+- **The product's end-of-turn check labels an answer it objects to and still delivers it.**
+- **A lost reply is the difference between one request and two.** With reconciliation the agent asks
+  the desk what exists and reports it. Without it, a blind retry against a desk that does not
+  deduplicate (a stand-in) makes a second row.
+- **The existing gate and a noninferiority rule disagree on one recorded change.** The gate passed
+  a candidate whose interval does not rule out the loss the gate is there to refuse. The gate stays
+  in force; the report shows both verdicts.
+- **No human label exists, so no usefulness claim is released.** Every decision in the memo is HOLD
+  or BLOCK.
+
 ## Run it
 
 ```
@@ -125,6 +185,18 @@ python scripts/vxfind_ops.py write_path
 python scripts/build_report.py
 python -m pytest tests/test_vxfind.py -q  # hermetic: no engine, no network, no model
 ```
+
+Evaluation design 01 (hermetic; needs only Python):
+
+```
+python -m pytest tests/test_vxfind_design01.py -q                               # per change
+python scripts/vxfind_design01.py tasks resume scenarios ops mutation routing   # nightly
+python scripts/vxfind_design01.py decision calibration recorded memo            # before a release
+python scripts/archive_scorecard.py                                             # the archived console
+python scripts/build_report.py
+```
+
+`python scripts/vxfind_design01.py confirm` runs the confirmatory tasks and refuses to run twice.
 
 Data, sources and licences: [`data/README.md`](data/README.md). Nothing downloaded is in git.
 

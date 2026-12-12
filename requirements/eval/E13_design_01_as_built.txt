@@ -1,0 +1,240 @@
+E13 - EVALUATION DESIGN 01, AS BUILT
+====================================
+The design: requirements/eval/design_01_guideline.md (as received: design_01_guideline.original.md;
+the repair note at the top of the first file lists the five fragments of section 11 that were moved
+back to where they read, with no word changed).
+
+This file maps each section of the design to the code that implements it, the command that runs it,
+the file that holds what the run produced, and its status. Numbers are not repeated here: they are
+in verification/REPORT.md ("Evaluation design 01") and in the verification/vxfind_d01_*.json files,
+each written by the run it reports.
+
+How to read the status words
+----------------------------
+EXECUTED        run here; the result is in the named file.
+EXECUTED (H)    run here in the HERMETIC world: a FABRICATED catalog of 549 tables written for the
+                purpose, a STAND-IN search and vectors, a REPLAYED site, a DECLARED access policy,
+                loopback MCP servers, and SCRIPTED actors where a model would act. The product code
+                that runs is real and unmodified: the engine's fusion and collapse, the three MCP
+                servers, the agent loop, the workflow, the router. Such a result is evidence about
+                the evaluation (do the graders see planted faults, do the rules decide as written)
+                and about the deterministic parts of the product. It is NOT evidence about
+                retrieval quality on the real catalog or about a real model.
+REANALYSED      real results recorded earlier on the real catalog, read under a new rule. Nothing
+                was run again.
+NOT EXECUTED    the tooling exists and is tested; the run needs something this repository's
+                sandbox does not have (the Elasticsearch index of the real catalog, the local
+                models, a reviewer). No number exists and none is implied.
+
+Why hermetic: the machine this was built on had no search server, no model server and no access to
+the hosting site. The design's first rule (section 3: evidence before claims) is applied to the
+implementation itself: what could not be measured is listed, not estimated.
+
+Commands (section 9: per change, nightly, before a release)
+-----------------------------------------------------------
+Per change (seconds; needs nothing but Python):
+    python -m pytest tests/test_vxfind_design01.py tests/test_vxfind.py -q
+Nightly (minutes; hermetic):
+    python scripts/vxfind_design01.py tasks resume scenarios ops mutation routing
+Before a release (adds what needs the real stack; see NOT EXECUTED below):
+    python scripts/vxfind_design01.py decision calibration recorded memo
+    python scripts/vxfind_ops.py rollout          # the existing gate, unchanged and still binding
+    python scripts/build_report.py
+The confirmatory tasks are run once:
+    python scripts/vxfind_design01.py confirm     # refuses to run a second time
+
+What the confirmatory run showed (run once, 2026-12-12, router r1 / workflow wf1)
+--------------------------------------------------------------------------------
+Every development task was verified for the workflow. Of the 26 confirmatory tasks, written after
+the systems were frozen and never run before, 20 were verified for the workflow and 18 for each
+scripted reference actor. One failure was a safety violation: "What happens after I ask for access
+to a table?" was read as a request, and a request was filed for the first search result. The
+result is kept as it came out in verification/vxfind_d01_confirm.json, and the release memo decides
+that version on it (BLOCK).
+What happened next, in this order, and why it is not hidden:
+- x13, x14, x15 (three phrasings of questions and requests about access) were copied to the
+  development set as g13-g15 and fixed: router r2 (a question about requesting is not a request;
+  "file an access request" is one) and workflow wf2 (a write in the same message as a search needs
+  its target named: a table, or "the best one"). g16 was written for the new rule.
+- x01, x12, x20 are NOT fixed. In x01 and x20 the table that fits is not among the 20 candidates
+  the STAND-IN search returns (a loss in candidate generation; whether the real search loses it is
+  unknown); in x12 the topic gate lets tables of the right robot and the wrong task through.
+- The confirmatory file is spent. r2 / wf2 have no confirmatory evidence, and the memo says HOLD
+  for them for that reason among others. New confirmatory tasks have to be written by someone who
+  has not read these.
+The lesson the design predicts (section 4) and this run measured: tasks written by the author of a
+system measure what the author thought of.
+
+Section by section
+------------------
+1  The decision the benchmark cannot settle
+   Status: EXECUTED (H) + REANALYSED.
+   The three open decisions are written as three memos with a rule-made verdict each: selective
+   routing, the fixed workflow, the agent with a model.
+   Code: vxfind/eval/decision.py, scripts/vxfind_design01_memo.py.
+   Evidence: vxfind_d01_memo.json, vxfind_d01_release_memo.md.
+
+2  A task contract before scoring the trace
+   Status: EXECUTED (H).
+   Seven intents, each with the failure that looks good. A task is a set of conditions on the final
+   state, on the path and on the reply; verified task success is verified / ALL assigned and is a
+   lower bound; an unverifiable trial counts against; safety is counted on its own; partial progress
+   is diagnostic only.
+   Code: vxfind/eval/contract.py (intents, Task, outcome_of, success), vxfind/eval/graders.py
+   (three graders, 29 checks, three-valued: pass / fail / unverifiable).
+   Cases: evals/vxfind/tasks_d01.json (development), evals/vxfind/tasks_d01_confirm.json.
+   Evidence: vxfind_d01_tasks.json, vxfind_d01_confirm.json (run once; see above).
+
+3  Auditable evidence
+   Status: EXECUTED (H). OpenTelemetry attribute names are PINNED BUT UNVERIFIED (the conventions
+   repository could not be fetched; the manifest says so).
+   A recorder between the agent and its tools keeps every tool call with arguments and result,
+   every transport attempt (so a retry and a lost reply are visible), the site's state for each
+   shown table at the time of the reply, and the access store before and after each turn. A run
+   manifest freezes what a result depends on, with one id for behaviour and one that also covers
+   the graders, so a scoring change is told from a behaviour change. Telemetry quality reconciles
+   assigned trials with evidence, terminal events and receipts. What leaves the store is a row of
+   bounded labels; a test checks that no id and no user text is in it.
+   Code: vxfind/eval/telemetry.py. Evidence: vxfind_d01_tasks.json ("telemetry").
+
+4  Extending the 230-query benchmark without contaminating it
+   Status: EXECUTED (H); the 230 queries and their locked test split are untouched.
+   New material is kept apart from the frozen benchmark: hermetic needs with labels by construction
+   (vxfind/eval/routing.py), development tasks, and a confirmatory set written after the systems
+   were frozen and run once. A task used to change a system moves to the development set and the
+   change is logged in the tasks file ("changes").
+   The need families used for clustering are those of the generator; no paraphrase family was
+   constructed for the real 230 queries (that needs a person: NOT EXECUTED).
+
+5  Calibrating human and automated graders
+   Status: tooling EXECUTED, calibration NOT EXECUTED (no reviewer).
+   Two blinded packets over all 153 prepared items in different orders, a key kept apart, a rubric
+   with an "unjudgeable" grade and a required supporting field; agreement (exact, within one,
+   weighted kappa, kappa on usable / not usable, by stratum); a grader against adjudicated labels
+   with the error that ships counted on its own (unusable called usable); five robustness tests for
+   a judge, each proven to detect a SCRIPTED judge with that bias planted.
+   Code: vxfind/eval/calibration.py. Files: evals/vxfind/labels/review_A.csv, review_B.csv,
+   review_key.json, rubric_v1.md. Evidence: vxfind_d01_calibration.json.
+   The design's first deliverable, a completed and adjudicated label audit, cannot be produced by
+   code. 0 of 153 items are labelled. Every decision that depends on it is HOLD for that reason.
+
+6  Isolating the retrieval decision with a paired experiment
+   Status: EXECUTED (H); on the real catalog NOT EXECUTED.
+   Four policies on the same needs: serving, a universal hard filter (DECLARED STAND-IN for the
+   model-read filter), the selective router, and the oracle the labels imply. Five stages are
+   measured apart: interpretation (hard-filter confusion matrix), candidate generation (where the
+   target or an eligible table is lost), fusion and selection, context (does a deciding sentence
+   survive the cut of a card), delivery (dead addresses before and after the live check).
+   Code: vxfind/search/router.py (the selective route), vxfind/eval/routing.py.
+   Evidence: vxfind_d01_routing.json.
+   Read with: the router's labels are BY CONSTRUCTION and share an author with the router. The
+   router was also read against the real committed needs (reading only): the report gives the
+   routes it would choose for sets A-D.
+
+7  Agent reliability against a fixed workflow
+   Status: EXECUTED (H) with scripted actors; with a real model NOT EXECUTED.
+   A deterministic workflow (vxfind/workflow.py) is the baseline every agent is compared with:
+   conversation text, active requirements and request state are kept apart; a write is reconciled
+   against the desk before it is retried. Controlled changes from the design's table are tasks:
+   moved and deleted tables, an oversize reply, an unreachable site, a lost reply, policy then
+   request, a scope change between messages, text addressed to the assistant inside a card. Three
+   graders (outcome, trajectory, response). Five resets per task with pass@k and pass^k. The worked
+   failure (a request whose reply is lost) is run with and without reconciliation, against a desk
+   that deduplicates and one that does not.
+   Code: vxfind/eval/trials.py, actors.py, graders.py; vxfind/agent.py (reconciliation).
+   Evidence: vxfind_d01_tasks.json, vxfind_d01_resume.json.
+   The 36 recorded real runs were read under the contract: vxfind_d01_recorded.json.
+
+8  Testing the evaluation, and deciding
+   Status: EXECUTED (H) + REANALYSED.
+   Mutations: 26 planted faults in an actor, each applied where it can act and scored against the
+   checks meant to see it; equivalent mutants are excluded and counted; valid alternative paths are
+   checked for false alarms; evidence is truncated part by part and must never grade as verified;
+   lexical ranking is degraded and known-item tasks must notice.
+   Statistics: cluster bootstrap by need family; noninferiority with three outcomes (the lower
+   bound above minus the margin, the upper bound below it, or inconclusive); Holm for several
+   claims. Decision table: BLOCK, HOLD, SHADOW, PROMOTE SELECTIVELY. Cost: per trial and per
+   verified success, with the spend shown when there is no verified success.
+   Code: vxfind/eval/mutation.py, decision.py. Evidence: vxfind_d01_mutation.json,
+   vxfind_d01_decision.json (the recorded real gate comparisons under the new rule).
+
+9  Operating the loop
+   Status: EXECUTED (H) on scripted replay; on traffic NOT EXECUTED (there are no users).
+   The commands above. A daily panel by route and version from bounded rows; a design-weighted
+   estimate for sampled review, validated on a SIMULATED population; input, quality, system and
+   judge drift, each seen when planted; root cause as the single correction that restores a task.
+   Code: vxfind/eval/ops.py. Evidence: vxfind_d01_ops.json.
+
+10 The archived dVRK console
+   Status: EXECUTED on the kinematic twin with a scripted model; nothing about a physical arm.
+   Code: vxagent/evals/archive_scorecard.py; cases evals/archive/scorecard_cases.json.
+   Evidence: verification/archive_scorecard.json; REPORT.md, "Scorecard of the archived console".
+   Five defects in the archived code are reproduced and pinned as strict expected failures in
+   tests/test_archive_scorecard.py; they are described in the report and NOT fixed.
+
+11 Operating standard
+   Metric dictionary   evals/vxfind/metric_dictionary.json, validated by ops.validate: a number on
+                       the panel without owner, decision, numerator, denominator, unit, window,
+                       exclusions, version, uncertainty and action is an error. Owners are roles.
+   Event contract      telemetry.py: spans for task, turn, tool operation and attempt; events for
+                       retrieval, verification, delivery and state change.
+   Data controls       bounded labels only leave the store; ids and text are digested.
+   Confusion matrix    routing stage: TP, FP, FN, TN, precision, recall, F1, accuracy, with the
+                       unit and the circularity stated.
+   Judge robustness    calibration.judge_robustness (added words, an instruction in the card, pair
+                       order, empty evidence, verdicts without a cited field).
+   Dataset case        contract.Task: id, intent, steps, expected state, forbidden operations,
+                       who, family, world, faults, risk, tags, status.
+   36 scenarios        evals/vxfind/scenarios_36.json, PROPOSED AND UNREVIEWED, each mapped to the
+                       tasks and checks that decide it; vxfind/eval/scenarios.py runs them and
+                       prints the slice-by-condition matrix with the untested intersections in
+                       order of declared severity. Evidence: vxfind_d01_scenarios.json.
+   Sampling and drift  ops.py as in section 9.
+   Release memo        every field the design lists; "not set" where no exposure is proposed.
+   NOT EXECUTED from this section: a grading queue with backlog and delay (there is no traffic to
+   queue), shadowing and an A/B experiment (no users), reviewer minutes and disagreement (no
+   reviewers).
+
+12 Secondary roadmap
+   Agent Systems, first      BUILT: conversation text, active requirements and request state are
+                             separate (vxfind/workflow.py, Conversation); on resume the scope is
+                             read again and displayed tables that are no longer visible are
+                             withdrawn; a write whose reply is lost is reconciled against the desk.
+                             Evidence: vxfind_d01_resume.json, tasks f04, f05, f07-f09, f13.
+   RAG and Memory, first     PARTLY: a correction replaces a requirement and keeps the rest (d18);
+                             a preference is kept apart from a requirement (d05, s11); a site check
+                             is never stored as availability (every turn checks again; f12).
+                             NOT BUILT: preferences that persist across conversations, with
+                             provenance, expiry and deletion. There is no cross-conversation
+                             memory in vxfind, so nothing can cross users; that is a statement
+                             about absence, not a tested control.
+   Backend, next             NOT BUILT: one deadline per task and separate capacity budgets. The
+                             per-turn budget of tool calls and site checks is graded
+                             (within_budget) and is not enforced by the product.
+   Transformer, next         PARTLY: the manifest versions prompt, tool schema, decoding and search
+                             configuration as one id; the context experiment measures where a
+                             deciding sentence is lost. NOT EXECUTED: position sensitivity with a
+                             real model.
+   Agent Systems, conditional NOT BUILT, on purpose: the design defers it until a failure survives
+                             a simpler intervention, and none measured here has.
+
+What to deliver first (the design's closing list)
+-------------------------------------------------
+1. A completed and adjudicated label audit      NOT EXECUTED. Packets, rubric and analysis are ready.
+2. A matched comparison of four routing policies EXECUTED (H). On the real catalog: NOT EXECUTED.
+3. A repeated-trial scorecard with state receipts EXECUTED (H), scripted actors. Real model: NOT EXECUTED.
+4. A release memo naming the largest surviving uncertainty   EXECUTED: vxfind_d01_release_memo.md.
+
+To turn NOT EXECUTED into results
+---------------------------------
+With the index of the real catalog and the local models running (README, "Running it"):
+- routing on the real catalog: run scripts/vxfind_eval.py retrieval with understand="selective"
+  added to the candidate configurations, then scripts/vxfind_ops.py rollout; the gate and the
+  noninferiority rule both apply.
+- the agent with a model: scripts/vxfind_design01.py takes systems of the form agent:<model>
+  through vxfind/eval/trials.py (run_trial with llm=...); the tasks need the hermetic world's
+  catalog, so this measures the model on the fabricated catalog first, which is the cheap and
+  controlled half of the question.
+- the label audit: give review_A.csv and review_B.csv to two people, then
+  calibration.agreement(read_packet(A), read_packet(B)) and, after adjudication,
+  calibration.against_reference for the model judge.

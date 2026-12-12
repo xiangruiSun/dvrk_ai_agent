@@ -1,0 +1,924 @@
+{
+ "seed": 20261214,
+ "note": "joins packet items to needs and tables. Keep away from reviewers until both packets are in.",
+ "items": [
+  {
+   "item": "d3ffa14e52",
+   "qid": "C036",
+   "table_id": "ayatakagreentea/eval_policy_output_makeup_container_train_120326_test",
+   "stratum": "zero_episodes"
+  },
+  {
+   "item": "c577ba5447",
+   "qid": "C026",
+   "table_id": "studyco/eval_ichigo-robot-arm-20260201093434",
+   "stratum": "zero_episodes"
+  },
+  {
+   "item": "fa813138bc",
+   "qid": "C010",
+   "table_id": "aryankakad/tactile_charger_plugging",
+   "stratum": "zero_episodes"
+  },
+  {
+   "item": "2446731206",
+   "qid": "C010",
+   "table_id": "ydaichi/tactile_test",
+   "stratum": "zero_episodes"
+  },
+  {
+   "item": "bfb2be005c",
+   "qid": "C034",
+   "table_id": "Claessens14/dataset_three",
+   "stratum": "zero_episodes"
+  },
+  {
+   "item": "a5773659c4",
+   "qid": "C026",
+   "table_id": "studyco/eval_ichigo-robot-arm-20260214133309",
+   "stratum": "zero_episodes"
+  },
+  {
+   "item": "bd8fc9b2fd",
+   "qid": "C003",
+   "table_id": "murk1sh/jelly_color_sort_red",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "2d4fd70d4e",
+   "qid": "C035",
+   "table_id": "indraneelpatil/isaac_sim_pick_lift_sim3",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "8c23a740bc",
+   "qid": "C040",
+   "table_id": "mncai/G1_Dex3_Trash_LocoManipulation",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "222ac2a571",
+   "qid": "C036",
+   "table_id": "kevin-ys-zhang/robomimic_tool_hang_ph",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "78554dd503",
+   "qid": "C035",
+   "table_id": "indraneelpatil/isaac_sim_pick_lift_sim",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "a92f58fafa",
+   "qid": "C027",
+   "table_id": "ML-GOD/metaworld_mt50",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "5e1c904ad1",
+   "qid": "C003",
+   "table_id": "espejelomar/so101-can-butler",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "e18482966b",
+   "qid": "C026",
+   "table_id": "Oskrt/haller_put_the_green_pen_in_the_green_slot",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "6be0764de5",
+   "qid": "C022",
+   "table_id": "binhpham/portal-rebot-pick-microcontroller",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "8717eb7106",
+   "qid": "C016",
+   "table_id": "filesmuggler/experiment-cube-cup-100-l_diagonal-full",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "c82c9f3172",
+   "qid": "C022",
+   "table_id": "LeRobot-worldwide-hackathon/157-Pas_de_bras_Pas_de_Chocolat-Strawberries",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "8ea84dc029",
+   "qid": "C029",
+   "table_id": "mohsinarf/so101_pick_blue_cube_into_tray",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "72e34b7720",
+   "qid": "C007",
+   "table_id": "cloudwalk-research/psi0-g1-he-pickplace-9x40ep",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "b6adfdee71",
+   "qid": "C023",
+   "table_id": "JensenYuan/20260724_unscrew_bottle_cap_v2",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "834a6007e5",
+   "qid": "C040",
+   "table_id": "hojjunekim/legs_locomani_50_aug_uni",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "28b2bd4ad7",
+   "qid": "C015",
+   "table_id": "zeno-labs/egostation-smartphone-lerobot-sample",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "423fb3bc0a",
+   "qid": "C024",
+   "table_id": "leledeyuan/mating_cable",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "4074540f09",
+   "qid": "C016",
+   "table_id": "zjt24/aloha_dining_table",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "c38b4e8ea7",
+   "qid": "C026",
+   "table_id": "lsalomme/so101-d3v1-pen-cup",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "d38850ea9f",
+   "qid": "C022",
+   "table_id": "isYes/mycobot280_amr_pickplace",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "df7be0804e",
+   "qid": "C036",
+   "table_id": "ni25y/puzzlemate-pick-flip-7d-105epi",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "fe678afb0e",
+   "qid": "C029",
+   "table_id": "anvil-robotics/openarm-pick-and-place-ikea-red-block",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "4bfe7ba532",
+   "qid": "C015",
+   "table_id": "aliy98/vr_datasets_abs_joint_abs_joint_30hz_colored",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "081bf42d84",
+   "qid": "C035",
+   "table_id": "CoRL2026-CSI/IsaacLab-SO101-Phase1-pick_place-80episode-10fps",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "a3f6c611cf",
+   "qid": "C010",
+   "table_id": "EdwardoSunny/xarm_charger_binmarker",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "341d63cc4e",
+   "qid": "C036",
+   "table_id": "dopaul/1500_chess_moves",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "9060fa1f6c",
+   "qid": "C029",
+   "table_id": "aswinkumar99/LeRobot-SO101-task2-multiple-sponges-no-distractors-fixed-locations",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "232a3641eb",
+   "qid": "C034",
+   "table_id": "kimyg119/aw_mix_joint_hcp",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "4dc58205a6",
+   "qid": "C034",
+   "table_id": "nik658/ur10e_pi0_dataset_50hz",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "5a16e801fb",
+   "qid": "C015",
+   "table_id": "zeno-labs/sim-teleop",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "004282de2a",
+   "qid": "C026",
+   "table_id": "lsalomme/so101-d2v1-case-open",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "11da049c83",
+   "qid": "C003",
+   "table_id": "wangdx25/piper_isaacsim_top_wrist_d0a_1anchor_100ep",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "93222d7362",
+   "qid": "C027",
+   "table_id": "kevin-ys-zhang/robomimic_square_ph",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "2ceee5f011",
+   "qid": "C024",
+   "table_id": "DecentVLA/moplan_Cube_Green_on_Blue_franka_right",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "4e1d87b8ac",
+   "qid": "C024",
+   "table_id": "dexsuite/pick_place_mug_franka_allegro_mg",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "0afc98f333",
+   "qid": "C026",
+   "table_id": "wangdx25/xtac_umi_g1_place_pen_into_holder",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "751090a515",
+   "qid": "C040",
+   "table_id": "zjt24/real01b_square_d2_final_trio_back50_ours_iql_s1final_heval_s2026070101_policy_rollouts",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "e36c285d66",
+   "qid": "C006",
+   "table_id": "rainbowrobotics/open_door_mobile_20260814_061354",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "c3b82f0361",
+   "qid": "C005",
+   "table_id": "aailabkaist/so101_coffee_subtask_3",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "620b0ac920",
+   "qid": "C040",
+   "table_id": "THU-MARS/OMG-Data",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "12d7ca2372",
+   "qid": "C010",
+   "table_id": "Tachintech/Fixed_Viewpoint_Tactile_Dataset",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "fdc21e6ccc",
+   "qid": "C022",
+   "table_id": "rajmeet83/fr3_pick_place",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "2afcd4d995",
+   "qid": "C003",
+   "table_id": "fport/tic-tac-toe-so101-x-round1-clean-v1",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "e777a80d9b",
+   "qid": "C006",
+   "table_id": "ember-lab-berkeley/robocasa365-target-composite-seen",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "1eefe3db2d",
+   "qid": "C010",
+   "table_id": "EdwardoSunny/xarm_tube_binmarker9",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "5357dde014",
+   "qid": "C003",
+   "table_id": "o-hisa/eval_pick_lego_triple_cam_a",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "e27f24766c",
+   "qid": "C040",
+   "table_id": "DaoyuanZhu/wb_handover_pointed_bread",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "cf531dbdbb",
+   "qid": "C022",
+   "table_id": "Harrysunshine/so101-sim-pickplace",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "13233b4333",
+   "qid": "C022",
+   "table_id": "RoboCOIN/Leju_Kuavo_4_moving_parts",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "833e7c2b21",
+   "qid": "C035",
+   "table_id": "RoboSynapse/univtac-isaac51_franka-panda_grasp-classify-v4",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "4e89a669fb",
+   "qid": "C015",
+   "table_id": "aliy98/gello_datasets_abs_joint_abs_joint_30hz_colored",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "6973dbfd4c",
+   "qid": "C007",
+   "table_id": "cagataydev/kimodo-g1-longhorizon-v2",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "d84ff072b5",
+   "qid": "C035",
+   "table_id": "felsager/GCA_z01_isaac",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "9f70fbfcab",
+   "qid": "C027",
+   "table_id": "kevin-ys-zhang/robomimic_tool_hang_ph",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "fa266711cb",
+   "qid": "C007",
+   "table_id": "unitreerobotics/G1_Dex1_DualRobot_Clean_Table",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "bf8fe7c243",
+   "qid": "C026",
+   "table_id": "wangdx25/vla_grab_dataset_merged",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "f6cacf250c",
+   "qid": "C023",
+   "table_id": "Bigenlight/cube_in_cup_lerobot_v3",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "8ab8da9dbd",
+   "qid": "C015",
+   "table_id": "exaFLOPs09/sink10k_mug_g1_approach",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "0360975716",
+   "qid": "C016",
+   "table_id": "VShirokun/office-rover-miss-v21",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "c78e41d0b9",
+   "qid": "C024",
+   "table_id": "nomagic/bs-shoe-handling",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "b64b5226d9",
+   "qid": "C016",
+   "table_id": "DecentVLA/moplan_Cube_Red_on_Blue_franka_claim1_set2_client_a",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "d22c834ee3",
+   "qid": "C010",
+   "table_id": "Voxel51/trex-dataset-23ep",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "0a2425cb48",
+   "qid": "C040",
+   "table_id": "vxe-physical-ai/dataset",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "1c35a67a79",
+   "qid": "C036",
+   "table_id": "yuchensong/glide_data",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "fb64f39425",
+   "qid": "C003",
+   "table_id": "Bigenlight/cube_in_cup_lerobot_v3",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "0cf2228636",
+   "qid": "C027",
+   "table_id": "THUgewu/robomimic-mh-can-image-dense-scaled-100",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "42a0732872",
+   "qid": "C019",
+   "table_id": "username-007/bimanual-franka-bin-packing-depth",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "9c1dc77eee",
+   "qid": "C005",
+   "table_id": "huzheyuan/ABC-130k-sim-lerobot-v3",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "a76bb7d886",
+   "qid": "C005",
+   "table_id": "hojjunekim/teleop_turn_uni",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "e2ef61c0f4",
+   "qid": "C024",
+   "table_id": "unitreerobotics/G1_Dex1_Drawstring_Bag_For_Supplies",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "4f5702187f",
+   "qid": "C026",
+   "table_id": "XNX25/so101_pen_mug",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "ef8d1b3872",
+   "qid": "C003",
+   "table_id": "lerobot/imperialcollege_sawyer_wrist_cam",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "17c3de9904",
+   "qid": "C026",
+   "table_id": "vo2yager/aloha_incontext",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "ed66a2c7c4",
+   "qid": "C024",
+   "table_id": "unitreerobotics/G1_Dex1_Load_Shoes_On_Conveyor",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "171034475a",
+   "qid": "C024",
+   "table_id": "DecentVLA/moplan_Cube_Red_on_Blue_franka_right",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "1610fe0fd4",
+   "qid": "C005",
+   "table_id": "filesmuggler/experiment-cube-cup-100-l_diagonal-full",
+   "stratum": "robot_not_stated"
+  },
+  {
+   "item": "144748b0e9",
+   "qid": "C029",
+   "table_id": "ys903/xarm6_pick_place_50_episodes_red_apple_v1",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "01458bf49a",
+   "qid": "C022",
+   "table_id": "gribes02/ur5e_rtde_bt_apple_pick_place_box_2cameras_300ep",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "026142b412",
+   "qid": "C007",
+   "table_id": "Xense/xtac-umi-g1-clean-plates-with-a-sponge",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "c51ba213b8",
+   "qid": "C006",
+   "table_id": "bukoi/lekiwi_driving_05",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "50417015c6",
+   "qid": "C027",
+   "table_id": "nikriz/metaworld_mt50",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "447a4d10f4",
+   "qid": "C027",
+   "table_id": "jufedf/metaworld-pick-place-rgb-state",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "b85fae2c33",
+   "qid": "C027",
+   "table_id": "purewater-TRI/robomimic_square",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "d7dcf9d137",
+   "qid": "C040",
+   "table_id": "kaixiyao/widowxai_grape_grasping_V4_position4_train",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "349b6c9aa6",
+   "qid": "C029",
+   "table_id": "changminbark/mars-construction-arm",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "4a1bb8a726",
+   "qid": "C027",
+   "table_id": "rj-bos/test-metaworld-fixed",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "64c4db5fc8",
+   "qid": "C022",
+   "table_id": "rdoshi21/ur5-rope",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "8999910c7f",
+   "qid": "C015",
+   "table_id": "YOLO2431/kitchen_rack_combo",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "1087731cd8",
+   "qid": "C040",
+   "table_id": "eunjuri/pick_and_place_for_train_no_tac",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "5d1c84a253",
+   "qid": "C026",
+   "table_id": "villekuosmanen/agilex_put_marker_pen_in_cup",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "f9319efc77",
+   "qid": "C040",
+   "table_id": "ruanafan/evo-rl-data",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "73a0b1124f",
+   "qid": "C006",
+   "table_id": "yuzhous/lekiwi_second_floor_0916_environment",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "1192e4b145",
+   "qid": "C006",
+   "table_id": "vladfatu/lekiwi_move_and_grab",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "73b00d3e8b",
+   "qid": "C006",
+   "table_id": "williamdgomez/lekiwi-dataset",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "31564ede8c",
+   "qid": "C005",
+   "table_id": "villekuosmanen/agilex_stir_liquid_inside_cup",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "6d23c0c025",
+   "qid": "C040",
+   "table_id": "cortex-ext/yambox-store-coffee-beans-or-ground-coffee",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "858cd38a11",
+   "qid": "C024",
+   "table_id": "DORLR/Deformable-1Clip-Routing-v0-Scripted-smoke",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "c3ebed18ca",
+   "qid": "C036",
+   "table_id": "jinukoo/mug_flip_real_train",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "441cb12b9f",
+   "qid": "C034",
+   "table_id": "aliy98/gello_datasets_abs_joint_abs_joint_50hz",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "0740d94977",
+   "qid": "C040",
+   "table_id": "PranayTest/classified-data",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "c06138501f",
+   "qid": "C022",
+   "table_id": "iantc104/scooper_ur5",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "2e390b92a0",
+   "qid": "C007",
+   "table_id": "Breno-de-Angelo/unitree-g1-pick-cattle-new",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "272a45ff5e",
+   "qid": "C010",
+   "table_id": "Xense/3588_camera_full_tactile",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "2cf910c60b",
+   "qid": "C036",
+   "table_id": "Lisette1231/eval_20260426_act_flipbreadtopot",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "a4f1b4f558",
+   "qid": "C023",
+   "table_id": "jellyho/seal-water-bottle-cap_rl_224",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "8eb441cdd6",
+   "qid": "C007",
+   "table_id": "Breno-de-Angelo/unitree-g1-manipulation",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "0924c713f5",
+   "qid": "C034",
+   "table_id": "addition-robotics/evals-trail-mix-23-cotrain-50fps",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "6100c623b0",
+   "qid": "C024",
+   "table_id": "mortiferrr/collect_things_ticks",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "69fe120dd8",
+   "qid": "C015",
+   "table_id": "bot-pi/agibot-sim-make-a-sandwich",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "6a8665b5e4",
+   "qid": "C019",
+   "table_id": "lerobot/outdoor-depth",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "60c50ca1d7",
+   "qid": "C036",
+   "table_id": "TacVerse/taccap-g1-press-remote-buttons-0826",
+   "stratum": "rare_robot"
+  },
+  {
+   "item": "4cd80664aa",
+   "qid": "C003",
+   "table_id": "T1g3rGE/so100_pickplace_small_20250407_171912",
+   "stratum": "cameras_not_stated"
+  },
+  {
+   "item": "49a8870f3b",
+   "qid": "C006",
+   "table_id": "paszea/place_2bb",
+   "stratum": "cameras_not_stated"
+  },
+  {
+   "item": "27d75addfc",
+   "qid": "C010",
+   "table_id": "photosynth-satoshi/tactile_test_20260831_000406",
+   "stratum": "cameras_not_stated"
+  },
+  {
+   "item": "78527db1dc",
+   "qid": "C035",
+   "table_id": "ankile/franka-lift-500-state",
+   "stratum": "cameras_not_stated"
+  },
+  {
+   "item": "4a2b1cc8cc",
+   "qid": "C023",
+   "table_id": "Grigorij/I-m-not-a-robot_20260608_143658",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "7d49389326",
+   "qid": "C026",
+   "table_id": "vo2yager/pen_uncap_all",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "6ea625f015",
+   "qid": "C003",
+   "table_id": "Kuioma00614/so100",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "21a9ba3453",
+   "qid": "C016",
+   "table_id": "kd-forge/aloha_sim_transfer_cube_insertion_scripted",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "afb6446ed9",
+   "qid": "C003",
+   "table_id": "shylee/so100_pengripG",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "9d5259fc67",
+   "qid": "C034",
+   "table_id": "defneerkan/merged_fold_cloth_50hz_3",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "e572d85f76",
+   "qid": "C026",
+   "table_id": "HuuKhang2212/pen_in_holder_20260626_150331",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "ae86a35398",
+   "qid": "C003",
+   "table_id": "Ahi-Yu/smolvla_test1__so100_pick_place_dataset",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "885eacad80",
+   "qid": "C016",
+   "table_id": "lerobot/aloha_sim_transfer_cube_human",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "baefb8d707",
+   "qid": "C019",
+   "table_id": "toddChavezz/test_depth_camera",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "eb64dd32dc",
+   "qid": "C026",
+   "table_id": "aaronhary/pen_in_bowl_20260604_132912",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "b51e7a1d5d",
+   "qid": "C019",
+   "table_id": "CarolinePascal/depth_dataset_images_20260628_201544",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "4e2ff4eafb",
+   "qid": "C026",
+   "table_id": "Haku-2004/LeRobot_dataset_a",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "9305ea3b56",
+   "qid": "C026",
+   "table_id": "dreamerparadise/so-arm-101-table-cleanup",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "c23fbe52b1",
+   "qid": "C015",
+   "table_id": "hinoarashi/stack_sml_dishes_on_shelf_test",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "ea4d418d11",
+   "qid": "C029",
+   "table_id": "charlieK123/gripper_Top_Base_Camera_Views_Continued_Extra",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "ac8bb33cbf",
+   "qid": "C040",
+   "table_id": "Flimdejong/eval_smolvla_block_or_pen_test_2",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "7bb5db3d7a",
+   "qid": "C035",
+   "table_id": "ankile/franka-lift-v2-100",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "43d165c35f",
+   "qid": "C005",
+   "table_id": "ammiellewb/so101_liquid_pouring",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "44035bc9e9",
+   "qid": "C026",
+   "table_id": "Flimdejong/eval_smolvla_block_or_pen_amb_pen_2",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "f6cbe18e8f",
+   "qid": "C016",
+   "table_id": "kinghanse/RedCube_OtherCube_100epi",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "38eca3241d",
+   "qid": "C026",
+   "table_id": "vo2yager/pen_uncap_all_filtered",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "8d61c83810",
+   "qid": "C036",
+   "table_id": "k-matsushima/push_buttons",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "b5b4f0e686",
+   "qid": "C034",
+   "table_id": "scintill-a-86/dual-camera-test-dataset",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "a2ef7532bb",
+   "qid": "C026",
+   "table_id": "sapanostic/pen-placement-home",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "081c814c1c",
+   "qid": "C023",
+   "table_id": "hEnka11900/pick_bottle_cap",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "ca1183018b",
+   "qid": "C007",
+   "table_id": "lyl472324464/insert_washer_shaft_both_hands",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "f6739cfdb1",
+   "qid": "C040",
+   "table_id": "jmeth/trick-or-treat2",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "814940509f",
+   "qid": "C019",
+   "table_id": "HankLL/depth_camera_test",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "2462b2dc55",
+   "qid": "C036",
+   "table_id": "ankile/real01b-marker-insert-d1-baseline-uniform-r3-dmxl-ef25cov25-heval-s2026061701-policy-rollouts",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "309dbec083",
+   "qid": "C034",
+   "table_id": "RyotaYoneyamaNN/move_rabbit_bear_at_home",
+   "stratum": "ordinary"
+  },
+  {
+   "item": "4399f805c5",
+   "qid": "C016",
+   "table_id": "willRicard/aloha_live_cube",
+   "stratum": "ordinary"
+  }
+ ]
+}

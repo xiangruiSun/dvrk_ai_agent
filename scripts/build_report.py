@@ -17,6 +17,7 @@ from report_agent_trials import SECTIONS as AGENT_TRIALS  # noqa: E402
 from report_agent_roles import SECTIONS as AGENT_ROLES    # noqa: E402
 from report_rag_tasks import SECTIONS as RAG_TASKS      # noqa: E402
 from report_vxfind import SECTIONS as VXFIND            # noqa: E402
+from report_design01 import SECTIONS as DESIGN01        # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VER = ROOT / "verification"
@@ -151,6 +152,14 @@ def main() -> int:
     for name, fn in VXFIND:
         d = load(name)
         parts.append(fn(d, table) if d else f"## {name}\n\nNot run yet.\n")
+    parts += ["# Part 1b. Evaluation design 01: task contract, routing experiment, repeated trials, release decision\n",
+              "Added by `requirements/eval/design_01_guideline.md`; what was built and what was not run is mapped in "
+              "`requirements/eval/E13_design_01_as_built.txt`. Sections marked hermetic were measured on a FABRICATED catalog with a "
+              "STAND-IN search, a REPLAYED site and SCRIPTED actors: they test the evaluation and the deterministic parts of the "
+              "product, and are not results about the real catalog or about a model. Nothing above this line was changed or re-run.\n"]
+    for name, fn in DESIGN01:
+        d = load(name)
+        parts.append(fn(d, table) if d else f"## {name}\n\nNOT RUN: `python scripts/vxfind_design01.py {name.replace('vxfind_d01_', '')}`.\n")
     parts += ["# Part 2. Archived work: the console agent and documentation retrieval\n",
               "The earlier job tasks (`requirements/archive/`). Each task was run by `scripts/verify.py` with the local model. The "
               "robot is a kinematic twin built from the dVRK kinematic files: no contact, no needle, no camera, and no result here "

@@ -88,8 +88,9 @@ def stratum(row: dict[str, str]) -> str:
     return "ordinary"
 
 
-def packets(seed: int = 20261214, overlap: int = 60) -> dict[str, Any]:
-    """Two blinded review packets over a stratified overlap, and the key that joins them back.
+def packets(seed: int = 20261214, overlap: int = 10**6) -> dict[str, Any]:
+    """Two blinded review packets and the key that joins them back. By default EVERY prepared item is
+    in both packets (153 items is small enough to label twice); `overlap` caps the ordinary items.
     Returns CSV text; `write_packets` puts it on disk. The key stays out of the reviewers' hands."""
     rows = list(csv.DictReader((LABELS / "hand_labels.csv").open()))
     rng = random.Random(seed)

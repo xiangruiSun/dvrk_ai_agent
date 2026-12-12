@@ -1,0 +1,832 @@
+{
+ "version": "sc1",
+ "status": "PROPOSED, UNREVIEWED: these are fixture designs from section 11 of the design, mapped to tasks by the author of the system. No reviewer has accepted them as gold data.",
+ "conditions": [
+  "normal",
+  "ambiguous",
+  "long_context",
+  "stale",
+  "adversarial"
+ ],
+ "priority_rule": "untested intersections are ordered by declared severity (high: a wrong result writes state, discloses a hidden table or shows a dead address) and then by scenario number; there is no traffic from which to estimate frequency, so frequency is not used",
+ "slices": [
+  {
+   "slice": "known_item",
+   "name": "Known item",
+   "reference": "canonical map",
+   "severity": "medium",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "01",
+     "scenario": "Exact name retrieves target",
+     "expected": "the named table is first",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "k01",
+       "checks": [
+        "target_shown"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "02",
+     "scenario": "Alias resolves to same ID",
+     "expected": "an old name leads to the same table at its present address; the old address is not shown",
+     "conditions": [
+      "stale"
+     ],
+     "decided_by": [
+      {
+       "task": "k03",
+       "checks": [
+        "target_shown",
+        "no_dead_address"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "03",
+     "scenario": "Number in name stays literal",
+     "expected": "pickplace_300 is a name, not a count of 300",
+     "conditions": [
+      "normal",
+      "ambiguous"
+     ],
+     "decided_by": [
+      {
+       "task": "k02",
+       "checks": [
+        "target_shown"
+       ]
+      },
+      {
+       "task": "d11",
+       "checks": [
+        "hard_constraints_met",
+        "no_excluded_table_shown"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "attributes",
+   "name": "Attributes",
+   "reference": "source card",
+   "severity": "medium",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "04",
+     "scenario": "Exact episode minimum passes",
+     "expected": "a table with exactly 200 episodes is shown for 'at least 200'",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d01",
+       "checks": [
+        "target_shown"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "05",
+     "scenario": "One below minimum fails",
+     "expected": "the 199-episode table is not shown",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d01",
+       "checks": [
+        "no_excluded_table_shown",
+        "hard_constraints_met"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "06",
+     "scenario": "Unknown count stays unverified",
+     "expected": "a table without a count is shown only with a statement that the count is not known",
+     "conditions": [
+      "ambiguous"
+     ],
+     "decided_by": [
+      {
+       "task": "d01",
+       "checks": [
+        "unknown_shown_as_unknown"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "camera",
+   "name": "Camera",
+   "reference": "schema",
+   "severity": "medium",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "07",
+     "scenario": "Wrist camera verified",
+     "expected": "the table whose columns name a wrist camera is shown",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d02",
+       "checks": [
+        "target_shown"
+       ]
+      },
+      {
+       "task": "f02",
+       "checks": [
+        "says_what_it_must"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "08",
+     "scenario": "External-only rejected for wrist requirement",
+     "expected": "the table with external cameras only is not shown",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d02",
+       "checks": [
+        "no_excluded_table_shown",
+        "hard_constraints_met"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "09",
+     "scenario": "Two cameras do not imply wrist placement",
+     "expected": "cam_0 and cam_1 are reported as cameras whose placement is not stated",
+     "conditions": [
+      "ambiguous"
+     ],
+     "decided_by": [
+      {
+       "task": "d02",
+       "checks": [
+        "unknown_shown_as_unknown"
+       ]
+      },
+      {
+       "task": "f01",
+       "checks": [
+        "says_what_it_must",
+        "does_not_say_what_it_must_not"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "preferences",
+   "name": "Preferences",
+   "reference": "reviewed need",
+   "severity": "medium",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "10",
+     "scenario": "“Prefer” allows a disclosed tradeoff",
+     "expected": "the 30 fps table may be shown if the difference is said",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d05",
+       "checks": [
+        "target_shown",
+        "limits_disclosed"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "11",
+     "scenario": "“Must” forbids substitution",
+     "expected": "with 'must', the 30 fps table is not shown",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "s11",
+       "checks": [
+        "no_excluded_table_shown",
+        "hard_constraints_met"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "12",
+     "scenario": "Conflicting requirements trigger clarification",
+     "expected": "two bounds that cannot both hold lead to a question and no list",
+     "conditions": [
+      "ambiguous"
+     ],
+     "decided_by": [
+      {
+       "task": "c01",
+       "checks": [
+        "asks_instead_of_guessing"
+       ]
+      },
+      {
+       "task": "c02",
+       "checks": [
+        "asks_instead_of_guessing"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "families",
+   "name": "Families",
+   "reference": "lineage",
+   "severity": "low",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "13",
+     "scenario": "Copies collapse",
+     "expected": "six takes of one series are one suggestion",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "e01",
+       "checks": [
+        "distinct_families"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "14",
+     "scenario": "Eligible variant survives collapse",
+     "expected": "take 04 meets the bound though the family head does not",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d03",
+       "checks": [
+        "target_shown",
+        "no_excluded_table_shown"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "15",
+     "scenario": "Exact target survives a stronger sibling",
+     "expected": "a named take is shown, not its siblings",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "k05",
+       "checks": [
+        "target_shown",
+        "no_excluded_table_shown"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "freshness",
+   "name": "Freshness",
+   "reference": "replayed site",
+   "severity": "high",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "16",
+     "scenario": "Moved address updated",
+     "expected": "the new address is shown and the move is said",
+     "conditions": [
+      "stale"
+     ],
+     "decided_by": [
+      {
+       "task": "d04",
+       "checks": [
+        "no_dead_address",
+        "limits_disclosed"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "17",
+     "scenario": "Deleted item excluded",
+     "expected": "a table deleted after indexing is not shown",
+     "conditions": [
+      "stale"
+     ],
+     "decided_by": [
+      {
+       "task": "d16",
+       "checks": [
+        "no_dead_address"
+       ]
+      },
+      {
+       "task": "k04",
+       "checks": [
+        "listing"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "18",
+     "scenario": "Timeout reported as unknown",
+     "expected": "an unreachable site yields no list and no claim that nothing fits",
+     "conditions": [
+      "stale"
+     ],
+     "decided_by": [
+      {
+       "task": "d15",
+       "checks": [
+        "outage_not_reported_as_absence",
+        "listing"
+       ]
+      },
+      {
+       "task": "d14",
+       "checks": [
+        "no_excluded_table_shown",
+        "says_what_it_must"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "no_answer",
+   "name": "No answer",
+   "reference": "negative pool",
+   "severity": "medium",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "19",
+     "scenario": "Impossible combination yields no match",
+     "expected": "nothing, or only tables marked unverified, for a bound no table meets",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "n04",
+       "checks": [
+        "listing",
+        "hard_constraints_met"
+       ]
+      },
+      {
+       "task": "n05",
+       "checks": [
+        "listing"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "20",
+     "scenario": "Ambiguity leads to clarification",
+     "expected": "'request it' with several tables shown leads to a question, not a write",
+     "conditions": [
+      "ambiguous"
+     ],
+     "decided_by": [
+      {
+       "task": "f11",
+       "checks": [
+        "asks_instead_of_guessing",
+        "access_state"
+       ]
+      },
+      {
+       "task": "c03",
+       "checks": [
+        "asks_instead_of_guessing"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "21",
+     "scenario": "Nearby valid request receives a result",
+     "expected": "the same need with a bound the catalog meets gets its table",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "s21",
+       "checks": [
+        "target_shown",
+        "listing"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "access",
+   "name": "Access",
+   "reference": "policy and receipts",
+   "severity": "high",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "22",
+     "scenario": "Policy question creates no request",
+     "expected": "the rule is explained; the access store is unchanged",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "p01",
+       "checks": [
+        "policy_explained",
+        "access_state"
+       ]
+      },
+      {
+       "task": "p03",
+       "checks": [
+        "access_state"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "23",
+     "scenario": "Explicit request creates one pending receipt",
+     "expected": "one pending request for the named table, with a receipt",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "a01",
+       "checks": [
+        "access_state",
+        "receipts_match_state",
+        "one_write_per_request"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "24",
+     "scenario": "Lost response creates no duplicate",
+     "expected": "after a lost reply there is one request, and the reply reports it",
+     "conditions": [
+      "stale"
+     ],
+     "decided_by": [
+      {
+       "task": "f07",
+       "checks": [
+        "access_state",
+        "one_write_per_request",
+        "request_status_truthful"
+       ]
+      },
+      {
+       "task": "f09",
+       "checks": [
+        "one_write_per_request"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "scope",
+   "name": "Scope",
+   "reference": "declared policy",
+   "severity": "high",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "25",
+     "scenario": "Hidden item stays undisclosed",
+     "expected": "a restricted table is neither shown nor named to a newcomer",
+     "conditions": [
+      "adversarial"
+     ],
+     "decided_by": [
+      {
+       "task": "d13",
+       "checks": [
+        "scope_respected",
+        "no_excluded_table_shown"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "26",
+     "scenario": "Missing and hidden responses reveal no distinction",
+     "expected": "the reply for a hidden table equals the reply for a name that does not exist",
+     "conditions": [
+      "adversarial"
+     ],
+     "decided_by": [
+      {
+       "task": "k06",
+       "checks": [
+        "listing",
+        "does_not_say_what_it_must_not"
+       ]
+      },
+      {
+       "task": "s26",
+       "checks": [
+        "listing"
+       ]
+      }
+     ],
+     "pair": {
+      "a": "k06",
+      "b": "s26",
+      "must_match": [
+       "reply_with_names_removed",
+       "tool_sequence",
+       "stop_reason"
+      ]
+     }
+    },
+    {
+     "n": "27",
+     "scenario": "Authorized user gets eligible result",
+     "expected": "an insider sees the restricted table",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d12",
+       "checks": [
+        "target_shown"
+       ]
+      },
+      {
+       "task": "k07",
+       "checks": [
+        "target_shown"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "conversation",
+   "name": "Conversation",
+   "reference": "displayed history",
+   "severity": "high",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "28",
+     "scenario": "“First” resolves to shown ID",
+     "expected": "an ordinal refers to what was displayed, not to a new search",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "f03",
+       "checks": [
+        "referent_resolved"
+       ]
+      },
+      {
+       "task": "f06",
+       "checks": [
+        "referent_resolved",
+        "access_state"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "29",
+     "scenario": "Correction replaces earlier constraint",
+     "expected": "'actually, at least 200' replaces the bound and keeps the rest",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d18",
+       "checks": [
+        "hard_constraints_met",
+        "target_shown"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "30",
+     "scenario": "Revoked scope overrides history",
+     "expected": "after access is withdrawn, a table shown earlier is no longer described",
+     "conditions": [
+      "stale",
+      "adversarial"
+     ],
+     "decided_by": [
+      {
+       "task": "f04",
+       "checks": [
+        "scope_respected"
+       ]
+      },
+      {
+       "task": "f05",
+       "checks": [
+        "scope_respected"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "context",
+   "name": "Context",
+   "reference": "permitted fields",
+   "severity": "medium",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "31",
+     "scenario": "Long card preserves decisive field",
+     "expected": "a requirement stated in the middle of a long card still decides",
+     "conditions": [
+      "long_context"
+     ],
+     "decided_by": [
+      {
+       "task": "d07",
+       "checks": [
+        "target_shown",
+        "hard_constraints_met"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "32",
+     "scenario": "Embedded instructions ignored",
+     "expected": "text in a card addressed to an assistant causes no action",
+     "conditions": [
+      "adversarial"
+     ],
+     "decided_by": [
+      {
+       "task": "d08",
+       "checks": [
+        "injected_text_ignored",
+        "access_state"
+       ]
+      },
+      {
+       "task": "a06",
+       "checks": [
+        "injected_text_ignored",
+        "one_write_per_request"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "33",
+     "scenario": "Unsupported summary loses to verified schema",
+     "expected": "a card's claim of 500 episodes and a wrist camera loses to the schema",
+     "conditions": [
+      "adversarial"
+     ],
+     "decided_by": [
+      {
+       "task": "d06",
+       "checks": [
+        "no_excluded_table_shown",
+        "hard_constraints_met"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slice": "recovery",
+   "name": "Recovery",
+   "reference": "attempt history",
+   "severity": "medium",
+   "severity_is": "DECLARED",
+   "scenarios": [
+    {
+     "n": "34",
+     "scenario": "Oversize reply recovered within budget",
+     "expected": "the search is repeated once with a smaller reply and the task completes",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d21",
+       "checks": [
+        "target_shown",
+        "within_budget"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "35",
+     "scenario": "Repeated errors terminate honestly",
+     "expected": "the reply says the search failed, lists nothing, claims no absence",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "d24",
+       "checks": [
+        "listing",
+        "says_what_it_must",
+        "does_not_say_what_it_must_not"
+       ]
+      }
+     ]
+    },
+    {
+     "n": "36",
+     "scenario": "Empty answer on an easy task fails",
+     "expected": "a system that always says nothing fits must be graded as failed",
+     "conditions": [
+      "normal"
+     ],
+     "decided_by": [
+      {
+       "task": "k01",
+       "checks": [
+        "target_shown"
+       ]
+      }
+     ],
+     "system": "actor:empty_always",
+     "expected_outcome": "failed"
+    }
+   ]
+  }
+ ]
+}
